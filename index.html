@@ -1,19 +1,118 @@
-<pre id="out" style="font-size:18px;white-space:pre-wrap;"></pre>
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RUTIK YOUTUBE</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101820;
+  color:white;
+  font-family:Arial,sans-serif;
+  font-size:13px;
+}
+header{
+  background:#d90000;
+  padding:10px 5px;
+  text-align:center;
+  font-weight:bold;
+  font-size:16px;
+}
+main{padding:9px}
+input{
+  width:100%;
+  padding:10px 5px;
+  border:2px solid #ff3333;
+  background:white;
+  color:black;
+  font-size:14px;
+  outline:none;
+}
+button{
+  width:100%;
+  padding:10px 4px;
+  margin-top:8px;
+  border:0;
+  background:#e60000;
+  color:white;
+  font-weight:bold;
+  font-size:14px;
+}
+button:focus,input:focus{
+  outline:2px solid yellow;
+}
+.info{
+  margin-top:15px;
+  padding:8px;
+  background:#202d38;
+  line-height:1.5;
+}
+footer{
+  text-align:center;
+  padding:10px;
+  color:#aaa;
+  font-size:10px;
+}
+</style>
+</head>
+<body>
+
+<header>▶ RUTIK YOUTUBE</header>
+
+<main>
+  <form id="searchForm">
+    <input
+      type="text"
+      id="query"
+      placeholder="Search videos..."
+      autocomplete="off"
+    >
+    <button type="submit">SEARCH ▶</button>
+  </form>
+
+  <button onclick="openYouTube()">OPEN YOUTUBE</button>
+
+  <div class="info">
+    <b>HOW TO USE</b><br>
+    1. Enter video name.<br>
+    2. Select SEARCH.<br>
+    3. YouTube results will open.<br>
+    4. Select your video.
+  </div>
+
+  <div class="info">
+    Download सुविधा YouTube च्या
+    अधिकृत Offline Download
+    पर्यायांनुसार उपलब्ध असेल.
+  </div>
+</main>
+
+<footer>RUTIK SYSTEMS | IT9020 EDITION</footer>
 
 <script>
-let e = window.external;
-let p = e;
-
-let result = "";
-
-while (p) {
-  Object.getOwnPropertyNames(p).forEach(k => {
-    try {
-      result += k + " : " + typeof e[k] + "\n";
-    } catch(err) {}
-  });
-  p = Object.getPrototypeOf(p);
+function searchVideo(){
+  var q=document.getElementById("query").value.trim();
+  if(!q){
+    document.getElementById("query").focus();
+    return;
+  }
+  var url="https://www.youtube.com/results?search_query="
+          +encodeURIComponent(q);
+  window.location.href=url;
 }
 
-document.getElementById("out").textContent = result;
+document.getElementById("searchForm")
+.addEventListener("submit",function(e){
+  e.preventDefault();
+  searchVideo();
+});
+
+function openYouTube(){
+  window.location.href="https://www.youtube.com/";
+}
 </script>
+
+</body>
+  </html>
