@@ -5,74 +5,74 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>Cinema Box</title>
-
 <style>
 *{box-sizing:border-box}
 body{
- margin:0;background:#10151c;color:#fff;
- font-family:Arial,sans-serif;font-size:11px;
+ margin:0;background:#10151c;color:white;
+ font:11px Arial,sans-serif;
 }
 header{
  background:#087b55;text-align:center;
- padding:9px 3px;font-size:16px;font-weight:bold;
+ padding:9px 2px;font-size:16px;font-weight:bold;
 }
-nav{
- display:flex;background:#1c2934;
- justify-content:space-around;padding:5px 0;
-}
+nav{display:flex;background:#1c2934;justify-content:space-around;padding:5px}
 button{
- border:0;border-radius:3px;padding:7px 5px;
- background:#087b55;color:white;font-size:10px;
+ background:#087b55;color:white;border:0;
+ border-radius:3px;padding:7px 5px;font-size:10px;
+}
+button:focus,.movie:focus,input:focus{
+ outline:2px solid #ffd04c;
 }
 nav button{background:transparent}
-button:focus,input:focus,.movie:focus{
- outline:2px solid #ffc94b;
-}
 main{padding:5px}
-#categories{
- display:flex;flex-wrap:wrap;gap:3px;margin:6px 0;
-}
-#categories button{flex:1;min-width:30%}
-#search{
- width:100%;padding:9px 5px;margin:5px 0;
+#cats{display:flex;gap:3px;margin:5px 0}
+#cats button{flex:1;font-size:9px}
+input{
+ width:100%;padding:9px 5px;
  background:#202c38;color:white;
- border:1px solid #536373;border-radius:3px;
- font-size:11px;
+ border:1px solid #526273;border-radius:3px;
+ margin:5px 0;font-size:11px;
 }
-#status{color:#b7d9c9;margin:7px 2px}
+#searchBtn{width:100%}
+#status{color:#b7d9c9;margin:8px 2px}
 .movie{
  display:flex;gap:6px;padding:6px;
- background:#1d2934;margin:5px 0;
- border-radius:4px;min-height:67px;
+ margin:5px 0;background:#1e2a35;
+ border-radius:4px;min-height:65px;
 }
 .poster{
- width:40px;height:55px;object-fit:cover;
- background:#344453;flex-shrink:0;
+ width:42px;height:58px;object-fit:cover;
+ background:#344452;
 }
 .info{flex:1;min-width:0}
-.info b{font-size:11px;overflow-wrap:anywhere}
-.info p{font-size:9px;color:#b7c5cf;margin:4px 0}
+.info b{font-size:10px}
+.info p{color:#adbdc8;font-size:9px;margin:5px 0}
 .info button{padding:5px 10px}
 #playerBox{
  display:none;background:#050505;
  padding:5px;margin:6px 0;
- border:1px solid #087b55;border-radius:4px;
+ border:1px solid #087b55;
 }
-#video{
- display:block;width:100%;
- max-height:120px;background:black;
+#playerTitle{margin:3px 0 7px}
+#screen{
+ width:116px;height:116px;
+ overflow:hidden;background:black;
+ margin:auto;
 }
-#playerTitle{font-size:10px;margin:3px 0 6px}
-#playerMessage{color:#c4d9d0;font-size:9px}
+#yt{
+ width:200px;height:200px;
+ border:0;
+ transform:scale(.58);
+ transform-origin:top left;
+}
+#playerMessage{
+ color:#b6d7c9;font-size:9px;
+ margin:6px 0;
+}
 #more{width:100%;margin:7px 0}
-#sources{
- border-top:1px solid #354451;
- padding-top:6px;margin-top:8px;
-}
-#sources a{color:#70c9a7}
 footer{
- text-align:center;color:#8999a6;
- padding:8px 2px;font-size:9px;
+ text-align:center;color:#82939f;
+ padding:9px;font-size:9px;
 }
 </style>
 </head>
@@ -84,211 +84,229 @@ footer{
 <nav>
 <button onclick="home()">HOME</button>
 <button onclick="focusSearch()">SEARCH</button>
-<button onclick="loadMovies(true)">REFRESH</button>
+<button onclick="searchMovies()">REFRESH</button>
 </nav>
 
 <main>
 
-<div id="categories">
-<button onclick="setCategory('bollywood')">BOLLYWOOD</button>
-<button onclick="setCategory('hollywood')">HOLLYWOOD DUB</button>
-<button onclick="setCategory('south')">SOUTH DUB</button>
+<div id="cats">
+<button onclick="setCat('bollywood')">BOLLYWOOD</button>
+<button onclick="setCat('hollywood')">HOLLYWOOD DUB</button>
+<button onclick="setCat('south')">SOUTH DUB</button>
 </div>
 
-<input id="search" placeholder="Search Hindi movies...">
+<input id="query" placeholder="Search your movie...">
 
-<button style="width:100%" onclick="loadMovies(true)">
+<button id="searchBtn" onclick="searchMovies()">
 SEARCH MOVIES
 </button>
 
 <div id="playerBox">
 <div id="playerTitle">NOW PLAYING</div>
-
-<video id="video"
- controls
- playsinline
- preload="none">
-</video>
-
-<div id="playerMessage">
-If video does not play, try another movie.
+<div id="screen">
+<iframe id="yt"
+ allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture"
+ allowfullscreen
+ referrerpolicy="strict-origin-when-cross-origin">
+</iframe>
 </div>
-
-<button onclick="closePlayer()">CLOSE PLAYER</button>
+<div id="playerMessage">
+Official YouTube player
+</div>
+<button onclick="closePlayer()">CLOSE</button>
 </div>
 
 <div id="status">Starting Cinema Box...</div>
-
 <div id="movies"></div>
 
-<button id="more" onclick="loadMovies(false)" style="display:none">
-LOAD MORE
-</button>
-
-<div id="sources">
-<b>OFFICIAL FREE MOVIE SOURCES</b>
-<p><a href="https://www.youtube.com/@GoldminesTelefilms">
-Goldmines Movies</a></p>
-<p><a href="https://www.youtube.com/@ShemarooMovies">
-Shemaroo Movies</a></p>
-<p><a href="https://www.youtube.com/@Rajshri">
-Rajshri Movies</a></p>
-</div>
+<button id="more" style="display:none"
+ onclick="searchMovies(false)">LOAD MORE</button>
 
 </main>
 
-<footer>
-CINEMA BOX | ITEL IT9020
-</footer>
+<footer>CINEMA BOX | ITEL IT9020</footer>
 
 <script>
 
+var instances=[];
+var activeInstance="";
 var category="bollywood";
 var page=1;
 var loading=false;
-var currentMovies=[];
-var selected=-1;
+var selected=0;
+var currentQuery="";
 
 var area=document.getElementById("movies");
 var statusBox=document.getElementById("status");
-var video=document.getElementById("video");
 
-function status(message){
- statusBox.innerText=message;
+function status(t){
+ statusBox.innerText=t;
+}
+
+function focusSearch(){
+ document.getElementById("query").focus();
+}
+
+function closePlayer(){
+ document.getElementById("yt").src="about:blank";
+ document.getElementById("playerBox").style.display="none";
 }
 
 function home(){
  category="bollywood";
- page=1;
- document.getElementById("search").value="";
+ document.getElementById("query").value="";
  closePlayer();
- loadMovies(true);
+ searchMovies(true);
 }
 
-function focusSearch(){
- document.getElementById("search").focus();
-}
-
-function setCategory(value){
- category=value;
- page=1;
+function setCat(c){
+ category=c;
+ document.getElementById("query").value="";
  closePlayer();
- loadMovies(true);
+ searchMovies(true);
 }
 
-function makeQuery(){
+// Discover public Invidious API servers
+async function discoverInstances(){
 
- var search=document.getElementById("search").value.trim();
+ status("Finding available search servers...");
 
- var base="mediatype:movies AND language:Hindi";
+ var fallback=[
+  "https://inv.nadeko.net",
+  "https://invidious.nerdvpn.de",
+  "https://inv.tux.pizza"
+ ];
 
- if(category==="bollywood"){
-  base+=" AND (collection:feature_films OR collection:opensource_movies)";
+ try{
+
+  var r=await fetch(
+   "https://api.invidious.io/instances.json?sort_by=health"
+  );
+
+  if(!r.ok)throw Error("Instance list unavailable");
+
+  var data=await r.json();
+
+  var found=data.filter(function(x){
+
+   var url=x[0];
+   var info=x[1]||{};
+
+   return info.api===true &&
+          info.type==="https";
+
+  }).map(function(x){
+   return x[0].replace(/\/$/,"");
+  });
+
+  instances=found.concat(fallback.filter(function(x){
+   return !found.includes(x);
+  }));
+
+ }catch(e){
+
+  instances=fallback;
+
  }
 
- if(category==="hollywood"){
-  base+=" AND (title:(Hollywood OR English) OR description:(Hollywood Hindi dubbed))";
+ if(instances.length){
+  activeInstance=instances[0];
+  status("Search servers ready.");
+ }else{
+  status("No search server available.");
  }
 
- if(category==="south"){
-  base+=" AND (title:(Telugu OR Tamil OR Malayalam) OR description:(South Indian Hindi dubbed))";
- }
-
- if(search){
-  var safe=search.replace(/[+\-&|!(){}[\]^"~*?:\\/]/g," ");
-  base+=" AND title:("+safe+")";
- }
-
- return base;
 }
 
-function validLicense(url){
+function getQuery(){
 
- if(!url)return false;
+ var q=document.getElementById("query").value.trim();
 
- url=url.toLowerCase();
+ if(q)return q+" Hindi full movie";
 
- return (
-  url.includes("creativecommons.org/licenses/")||
-  url.includes("creativecommons.org/publicdomain/")||
-  url.includes("creativecommons.org/publicdomain/zero/")
- );
+ if(category==="bollywood")
+  return "Bollywood Hindi full movie official";
+
+ if(category==="hollywood")
+  return "Hollywood Hindi dubbed full movie official";
+
+ return "South Indian Hindi dubbed full movie official";
+}
+
+async function apiSearch(server,q,p){
+
+ var url=server+"/api/v1/search?q="
+  +encodeURIComponent(q)
+  +"&page="+p;
+
+ var r=await fetch(url);
+
+ if(!r.ok)throw Error("Search failed");
+
+ return await r.json();
 
 }
 
-async function loadMovies(reset){
+async function searchMovies(reset){
 
  if(loading)return;
 
  loading=true;
 
- if(reset){
+ if(reset!==false){
   page=1;
   area.innerHTML="";
-  currentMovies=[];
+  selected=0;
+  currentQuery=getQuery();
  }
 
+ closePlayer();
  document.getElementById("more").style.display="none";
 
  status("Searching movies...");
 
- try{
+ var results=null;
+ var used="";
 
-  var api=
-  "https://archive.org/advancedsearch.php?q="
-  +encodeURIComponent(makeQuery())
-  +"&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl"
-  +"&rows=15&page="+page+"&output=json";
+ for(var i=0;i<instances.length;i++){
 
-  var response=await fetch(api);
+  var server=instances[(i+page-1)%instances.length];
 
-  if(!response.ok)throw Error("API error");
+  try{
 
-  var data=await response.json();
-  var docs=data.response.docs||[];
+   results=await apiSearch(server,currentQuery,page);
+   used=server;
+   break;
 
-  var licensed=docs.filter(function(m){
-   return validLicense(m.licenseurl);
-  });
-
-  if(!licensed.length){
-
-   status("No verified licensed movies found. Try another category or search.");
-
-   loading=false;
-   return;
+  }catch(e){
+   continue;
   }
-
-  var available=licensed.filter(function(m){
-   return !currentMovies.some(function(old){
-    return old.identifier===m.identifier;
-   });
-  });
-
-  currentMovies=currentMovies.concat(available);
-
-  renderMovies(available);
-
-  status(currentMovies.length+" licensed movie results");
-
-  page++;
-
-  document.getElementById("more").style.display=
-   data.response.docs.length===15?"block":"none";
-
- }catch(e){
-
-  status("Internet error. Check connection and retry.");
 
  }
 
- loading=false;
+ if(!results){
 
-}
+  status("All search servers unavailable. Retry later.");
+  loading=false;
+  return;
 
-function renderMovies(list){
+ }
 
- list.forEach(function(m){
+ activeInstance=used;
+
+ var videos=results.filter(function(v){
+  return v.type==="video" && v.videoId;
+ });
+
+ if(videos.length===0){
+
+  status("No videos found. Try another search.");
+  loading=false;
+  return;
+
+ }
+
+ videos.forEach(function(v){
 
   var card=document.createElement("div");
   card.className="movie";
@@ -296,162 +314,86 @@ function renderMovies(list){
 
   var img=document.createElement("img");
   img.className="poster";
-  img.loading="lazy";
-  img.src="https://archive.org/services/img/"
-   +encodeURIComponent(m.identifier);
+
+  var thumbs=v.videoThumbnails||[];
+
+  img.src=thumbs.length
+   ?thumbs[0].url
+   :"";
 
   var info=document.createElement("div");
   info.className="info";
 
   var title=document.createElement("b");
-  title.innerText=m.title||"Movie";
+  title.innerText=v.title||"Movie";
 
-  var year=document.createElement("p");
-  year.innerText="Year: "+(m.year||"Unknown");
+  var channel=document.createElement("p");
+  channel.innerText=(v.author||"YouTube channel")
+   +" | "+(v.lengthSeconds
+   ?Math.floor(v.lengthSeconds/60)+" min"
+   :"Video");
 
-  var play=document.createElement("button");
-  play.innerText="▶ PLAY";
+  var btn=document.createElement("button");
+  btn.innerText="▶ PLAY";
 
-  play.onclick=function(){
-   playMovie(m);
+  btn.onclick=function(){
+   playVideo(v);
   };
-
-  info.appendChild(title);
-  info.appendChild(year);
-  info.appendChild(play);
-
-  card.appendChild(img);
-  card.appendChild(info);
 
   card.onclick=function(e){
    if(e.target.tagName!=="BUTTON"){
-    playMovie(m);
+    playVideo(v);
    }
   };
+
+  info.appendChild(title);
+  info.appendChild(channel);
+  info.appendChild(btn);
+
+  card.appendChild(img);
+  card.appendChild(info);
 
   area.appendChild(card);
 
  });
 
+ status(videos.length+" videos found");
+
+ page++;
+
+ document.getElementById("more").style.display="block";
+
+ loading=false;
+
 }
 
-async function playMovie(movie){
+function playVideo(v){
 
  var box=document.getElementById("playerBox");
 
  box.style.display="block";
 
  document.getElementById("playerTitle").innerText=
- movie.title||"NOW PLAYING";
+  v.title||"NOW PLAYING";
 
  document.getElementById("playerMessage").innerText=
- "Checking available video files...";
+  "Loading official YouTube player...";
 
- video.pause();
- video.removeAttribute("src");
- video.load();
+ var id=encodeURIComponent(v.videoId);
 
- try{
-
-  var url="https://archive.org/metadata/"
-   +encodeURIComponent(movie.identifier);
-
-  var response=await fetch(url);
-
-  if(!response.ok)throw Error("Metadata error");
-
-  var metadata=await response.json();
-
-  // Verify the license again
-  if(!validLicense(metadata.metadata &&
-     metadata.metadata.licenseurl)){
-
-   throw Error("License not verified");
-  }
-
-  var files=metadata.files||[];
-
-  var candidates=files.filter(function(f){
-
-   var name=(f.name||"").toLowerCase();
-
-   return (
-    name.endsWith(".mp4")||
-    name.endsWith(".webm")
-   );
-
-  });
-
-  if(!candidates.length){
-   throw Error("No supported video");
-  }
-
-  // Prefer smaller video files for low-data use
-  candidates.sort(function(a,b){
-
-   var ah=Number(a.height)||9999;
-   var bh=Number(b.height)||9999;
-
-   var ar=ah<=360?0:1;
-   var br=bh<=360?0:1;
-
-   if(ar!==br)return ar-br;
-
-   return (Number(a.size)||Infinity)-
-          (Number(b.size)||Infinity);
-
-  });
-
-  var file=candidates[0];
-
-  var path=file.name.split("/").map(
-   encodeURIComponent
-  ).join("/");
-
-  var videoURL=
-   "https://archive.org/download/"
-   +encodeURIComponent(movie.identifier)
-   +"/"+path;
-
-  video.src=videoURL;
-  video.load();
-
-  document.getElementById("playerMessage").innerText=
-   "Press PLAY to watch.";
-
-  video.play().catch(function(){
-   document.getElementById("playerMessage").innerText=
-    "Press the video PLAY button.";
-  });
-
- }catch(e){
-
-  document.getElementById("playerMessage").innerText=
-   "Video unavailable or unsupported. Try another movie.";
-
- }
+ document.getElementById("yt").src=
+  "https://www.youtube-nocookie.com/embed/"+id
+  +"?autoplay=1&playsinline=1";
 
 }
 
-function closePlayer(){
-
- video.pause();
- video.removeAttribute("src");
- video.load();
-
- document.getElementById("playerBox").style.display="none";
-
-}
-
-document.getElementById("search").addEventListener(
+document.getElementById("query").addEventListener(
  "keydown",function(e){
-  if(e.key==="Enter"){
-   loadMovies(true);
-  }
+  if(e.key==="Enter")searchMovies(true);
  }
 );
 
-// Basic keypad navigation
+// Keypad navigation
 document.addEventListener("keydown",function(e){
 
  var cards=area.querySelectorAll(".movie");
@@ -476,7 +418,12 @@ document.addEventListener("keydown",function(e){
 
 });
 
-loadMovies(true);
+async function start(){
+ await discoverInstances();
+ searchMovies(true);
+}
+
+start();
 
 </script>
 
