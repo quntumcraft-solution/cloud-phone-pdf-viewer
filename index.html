@@ -4,194 +4,482 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>NETMIRROR ITEL</title>
+<title>Cinema Box</title>
+
 <style>
 *{box-sizing:border-box}
-html,body{
- margin:0;padding:0;width:100%;height:100%;
- background:#080808;color:white;
- font-family:Arial,sans-serif;
+body{
+ margin:0;background:#10151c;color:#fff;
+ font-family:Arial,sans-serif;font-size:11px;
 }
 header{
- height:24px;background:#b00019;
- text-align:center;padding:5px;
- font-size:13px;font-weight:bold;
+ background:#087b55;text-align:center;
+ padding:9px 3px;font-size:16px;font-weight:bold;
 }
-.info{
- height:17px;background:#191919;
- text-align:center;padding:3px;
- color:#aaa;font-size:9px;
-}
-h3{
- color:#ff4050;font-size:10px;
- margin:8px 5px 4px;
-}
-.item{
- margin:4px;padding:8px 5px;
- background:#202020;border:1px solid #444;
- font-size:10px;
-}
-.item.active{
- background:#72000e;
- border:2px solid #ff3548;
-}
-.item small{
- display:block;color:#aaa;
- font-size:8px;margin-top:3px;
-}
-input{
- width:96%;margin:4px 2%;
- padding:7px;background:#222;
- color:white;border:1px solid #555;
- font-size:9px;
+nav{
+ display:flex;background:#1c2934;
+ justify-content:space-around;padding:5px 0;
 }
 button{
- background:#b00019;color:white;
- border:1px solid #555;
- padding:7px 5px;font-size:9px;
+ border:0;border-radius:3px;padding:7px 5px;
+ background:#087b55;color:white;font-size:10px;
 }
-.actions{text-align:center;margin:5px}
-#status{
- color:#ccc;text-align:center;
- font-size:8px;padding:5px;
+nav button{background:transparent}
+button:focus,input:focus,.movie:focus{
+ outline:2px solid #ffc94b;
 }
+main{padding:5px}
+#categories{
+ display:flex;flex-wrap:wrap;gap:3px;margin:6px 0;
+}
+#categories button{flex:1;min-width:30%}
+#search{
+ width:100%;padding:9px 5px;margin:5px 0;
+ background:#202c38;color:white;
+ border:1px solid #536373;border-radius:3px;
+ font-size:11px;
+}
+#status{color:#b7d9c9;margin:7px 2px}
+.movie{
+ display:flex;gap:6px;padding:6px;
+ background:#1d2934;margin:5px 0;
+ border-radius:4px;min-height:67px;
+}
+.poster{
+ width:40px;height:55px;object-fit:cover;
+ background:#344453;flex-shrink:0;
+}
+.info{flex:1;min-width:0}
+.info b{font-size:11px;overflow-wrap:anywhere}
+.info p{font-size:9px;color:#b7c5cf;margin:4px 0}
+.info button{padding:5px 10px}
+#playerBox{
+ display:none;background:#050505;
+ padding:5px;margin:6px 0;
+ border:1px solid #087b55;border-radius:4px;
+}
+#video{
+ display:block;width:100%;
+ max-height:120px;background:black;
+}
+#playerTitle{font-size:10px;margin:3px 0 6px}
+#playerMessage{color:#c4d9d0;font-size:9px}
+#more{width:100%;margin:7px 0}
+#sources{
+ border-top:1px solid #354451;
+ padding-top:6px;margin-top:8px;
+}
+#sources a{color:#70c9a7}
 footer{
- position:fixed;bottom:0;width:100%;
- background:#191919;text-align:center;
- padding:5px;font-size:8px;color:#ddd;
+ text-align:center;color:#8999a6;
+ padding:8px 2px;font-size:9px;
 }
 </style>
 </head>
+
 <body>
 
-<header>NETMIRROR</header>
-<div class="info">ITEL 4G | 128 x 160</div>
+<header>🎬 CINEMA BOX</header>
 
-<h3>SELECT YOUR MIRROR</h3>
-<div id="list"></div>
+<nav>
+<button onclick="home()">HOME</button>
+<button onclick="focusSearch()">SEARCH</button>
+<button onclick="loadMovies(true)">REFRESH</button>
+</nav>
 
-<h3>OTHER WEBSITE</h3>
-<input id="custom" type="text"
-placeholder="Enter website address">
+<main>
 
-<div class="actions">
-<button onclick="openCustom()">OPEN URL</button>
-<button onclick="reset()">HOME</button>
+<div id="categories">
+<button onclick="setCategory('bollywood')">BOLLYWOOD</button>
+<button onclick="setCategory('hollywood')">HOLLYWOOD DUB</button>
+<button onclick="setCategory('south')">SOUTH DUB</button>
 </div>
 
-<div id="status">UP/DOWN SELECT | OK OPEN</div>
+<input id="search" placeholder="Search Hindi movies...">
+
+<button style="width:100%" onclick="loadMovies(true)">
+SEARCH MOVIES
+</button>
+
+<div id="playerBox">
+<div id="playerTitle">NOW PLAYING</div>
+
+<video id="video"
+ controls
+ playsinline
+ preload="none">
+</video>
+
+<div id="playerMessage">
+If video does not play, try another movie.
+</div>
+
+<button onclick="closePlayer()">CLOSE PLAYER</button>
+</div>
+
+<div id="status">Starting Cinema Box...</div>
+
+<div id="movies"></div>
+
+<button id="more" onclick="loadMovies(false)" style="display:none">
+LOAD MORE
+</button>
+
+<div id="sources">
+<b>OFFICIAL FREE MOVIE SOURCES</b>
+<p><a href="https://www.youtube.com/@GoldminesTelefilms">
+Goldmines Movies</a></p>
+<p><a href="https://www.youtube.com/@ShemarooMovies">
+Shemaroo Movies</a></p>
+<p><a href="https://www.youtube.com/@Rajshri">
+Rajshri Movies</a></p>
+</div>
+
+</main>
 
 <footer>
-UP/DOWN SELECT | OK OPEN
-<br>0 CUSTOM URL
+CINEMA BOX | ITEL IT9020
 </footer>
 
 <script>
-(function(){
 
-var mirrors=[
- {name:"NETMIRROR 1",url:"https://net11.cc"},
- {name:"NETMIRROR 2",url:"https://net77.cc"},
- {name:"NETMIRROR 3",url:"https://net12.cc"},
- {name:"NETMIRROR 4",url:"https://net78.cc"},
- {name:"NETMIRROR 5",url:"https://net79.cc"}
-];
+var category="bollywood";
+var page=1;
+var loading=false;
+var currentMovies=[];
+var selected=-1;
 
-var selected=0;
-var list=document.getElementById("list");
-var status=document.getElementById("status");
+var area=document.getElementById("movies");
+var statusBox=document.getElementById("status");
+var video=document.getElementById("video");
 
-function render(){
- list.innerHTML="";
-
- for(var i=0;i<mirrors.length;i++){
-  var d=document.createElement("div");
-  d.className="item"+(i===selected?" active":"");
-  d.innerHTML=mirrors[i].name+
-  "<small>"+mirrors[i].url+"</small>";
-
-  d.onclick=(function(n){
-   return function(){
-    selected=n;
-    openMirror();
-   };
-  })(i);
-
-  list.appendChild(d);
- }
+function status(message){
+ statusBox.innerText=message;
 }
 
-function move(n){
- selected+=n;
- if(selected<0)selected=0;
- if(selected>=mirrors.length)
- selected=mirrors.length-1;
- render();
+function home(){
+ category="bollywood";
+ page=1;
+ document.getElementById("search").value="";
+ closePlayer();
+ loadMovies(true);
 }
 
-function openMirror(){
- var url=mirrors[selected].url;
- status.innerHTML="Opening website...";
- // Direct navigation: no iframe.
- window.location.assign(url);
+function focusSearch(){
+ document.getElementById("search").focus();
 }
 
-function openCustom(){
- var url=document.getElementById("custom").value;
- url=url.replace(/^\s+|\s+$/g,"");
+function setCategory(value){
+ category=value;
+ page=1;
+ closePlayer();
+ loadMovies(true);
+}
 
- if(!url){
-  status.innerHTML="Enter website URL";
-  return;
+function makeQuery(){
+
+ var search=document.getElementById("search").value.trim();
+
+ var base="mediatype:movies AND language:Hindi";
+
+ if(category==="bollywood"){
+  base+=" AND (collection:feature_films OR collection:opensource_movies)";
  }
 
- if(!/^https?:\/\//i.test(url))
- url="https://"+url;
+ if(category==="hollywood"){
+  base+=" AND (title:(Hollywood OR English) OR description:(Hollywood Hindi dubbed))";
+ }
+
+ if(category==="south"){
+  base+=" AND (title:(Telugu OR Tamil OR Malayalam) OR description:(South Indian Hindi dubbed))";
+ }
+
+ if(search){
+  var safe=search.replace(/[+\-&|!(){}[\]^"~*?:\\/]/g," ");
+  base+=" AND title:("+safe+")";
+ }
+
+ return base;
+}
+
+function validLicense(url){
+
+ if(!url)return false;
+
+ url=url.toLowerCase();
+
+ return (
+  url.includes("creativecommons.org/licenses/")||
+  url.includes("creativecommons.org/publicdomain/")||
+  url.includes("creativecommons.org/publicdomain/zero/")
+ );
+
+}
+
+async function loadMovies(reset){
+
+ if(loading)return;
+
+ loading=true;
+
+ if(reset){
+  page=1;
+  area.innerHTML="";
+  currentMovies=[];
+ }
+
+ document.getElementById("more").style.display="none";
+
+ status("Searching movies...");
 
  try{
-  var u=new URL(url);
-  if(u.protocol!=="https:" &&
-     u.protocol!=="http:")return;
 
-  window.location.assign(u.href);
+  var api=
+  "https://archive.org/advancedsearch.php?q="
+  +encodeURIComponent(makeQuery())
+  +"&fl[]=identifier&fl[]=title&fl[]=year&fl[]=licenseurl"
+  +"&rows=15&page="+page+"&output=json";
+
+  var response=await fetch(api);
+
+  if(!response.ok)throw Error("API error");
+
+  var data=await response.json();
+  var docs=data.response.docs||[];
+
+  var licensed=docs.filter(function(m){
+   return validLicense(m.licenseurl);
+  });
+
+  if(!licensed.length){
+
+   status("No verified licensed movies found. Try another category or search.");
+
+   loading=false;
+   return;
+  }
+
+  var available=licensed.filter(function(m){
+   return !currentMovies.some(function(old){
+    return old.identifier===m.identifier;
+   });
+  });
+
+  currentMovies=currentMovies.concat(available);
+
+  renderMovies(available);
+
+  status(currentMovies.length+" licensed movie results");
+
+  page++;
+
+  document.getElementById("more").style.display=
+   data.response.docs.length===15?"block":"none";
+
  }catch(e){
-  status.innerHTML="Invalid URL";
+
+  status("Internet error. Check connection and retry.");
+
  }
+
+ loading=false;
+
 }
 
-function reset(){
- selected=0;
- render();
- status.innerHTML="Select a mirror";
+function renderMovies(list){
+
+ list.forEach(function(m){
+
+  var card=document.createElement("div");
+  card.className="movie";
+  card.tabIndex=0;
+
+  var img=document.createElement("img");
+  img.className="poster";
+  img.loading="lazy";
+  img.src="https://archive.org/services/img/"
+   +encodeURIComponent(m.identifier);
+
+  var info=document.createElement("div");
+  info.className="info";
+
+  var title=document.createElement("b");
+  title.innerText=m.title||"Movie";
+
+  var year=document.createElement("p");
+  year.innerText="Year: "+(m.year||"Unknown");
+
+  var play=document.createElement("button");
+  play.innerText="▶ PLAY";
+
+  play.onclick=function(){
+   playMovie(m);
+  };
+
+  info.appendChild(title);
+  info.appendChild(year);
+  info.appendChild(play);
+
+  card.appendChild(img);
+  card.appendChild(info);
+
+  card.onclick=function(e){
+   if(e.target.tagName!=="BUTTON"){
+    playMovie(m);
+   }
+  };
+
+  area.appendChild(card);
+
+ });
+
 }
 
+async function playMovie(movie){
+
+ var box=document.getElementById("playerBox");
+
+ box.style.display="block";
+
+ document.getElementById("playerTitle").innerText=
+ movie.title||"NOW PLAYING";
+
+ document.getElementById("playerMessage").innerText=
+ "Checking available video files...";
+
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ try{
+
+  var url="https://archive.org/metadata/"
+   +encodeURIComponent(movie.identifier);
+
+  var response=await fetch(url);
+
+  if(!response.ok)throw Error("Metadata error");
+
+  var metadata=await response.json();
+
+  // Verify the license again
+  if(!validLicense(metadata.metadata &&
+     metadata.metadata.licenseurl)){
+
+   throw Error("License not verified");
+  }
+
+  var files=metadata.files||[];
+
+  var candidates=files.filter(function(f){
+
+   var name=(f.name||"").toLowerCase();
+
+   return (
+    name.endsWith(".mp4")||
+    name.endsWith(".webm")
+   );
+
+  });
+
+  if(!candidates.length){
+   throw Error("No supported video");
+  }
+
+  // Prefer smaller video files for low-data use
+  candidates.sort(function(a,b){
+
+   var ah=Number(a.height)||9999;
+   var bh=Number(b.height)||9999;
+
+   var ar=ah<=360?0:1;
+   var br=bh<=360?0:1;
+
+   if(ar!==br)return ar-br;
+
+   return (Number(a.size)||Infinity)-
+          (Number(b.size)||Infinity);
+
+  });
+
+  var file=candidates[0];
+
+  var path=file.name.split("/").map(
+   encodeURIComponent
+  ).join("/");
+
+  var videoURL=
+   "https://archive.org/download/"
+   +encodeURIComponent(movie.identifier)
+   +"/"+path;
+
+  video.src=videoURL;
+  video.load();
+
+  document.getElementById("playerMessage").innerText=
+   "Press PLAY to watch.";
+
+  video.play().catch(function(){
+   document.getElementById("playerMessage").innerText=
+    "Press the video PLAY button.";
+  });
+
+ }catch(e){
+
+  document.getElementById("playerMessage").innerText=
+   "Video unavailable or unsupported. Try another movie.";
+
+ }
+
+}
+
+function closePlayer(){
+
+ video.pause();
+ video.removeAttribute("src");
+ video.load();
+
+ document.getElementById("playerBox").style.display="none";
+
+}
+
+document.getElementById("search").addEventListener(
+ "keydown",function(e){
+  if(e.key==="Enter"){
+   loadMovies(true);
+  }
+ }
+);
+
+// Basic keypad navigation
 document.addEventListener("keydown",function(e){
- var k=e.key;
 
- if(k==="ArrowDown"||e.keyCode===40){
+ var cards=area.querySelectorAll(".movie");
+
+ if(e.key==="ArrowDown"){
   e.preventDefault();
-  move(1);
+  selected=Math.min(selected+1,cards.length-1);
+  if(cards[selected])cards[selected].focus();
  }
- else if(k==="ArrowUp"||e.keyCode===38){
+
+ if(e.key==="ArrowUp"){
   e.preventDefault();
-  move(-1);
+  selected=Math.max(0,selected-1);
+  if(cards[selected])cards[selected].focus();
  }
- else if(k==="Enter"||e.keyCode===13){
-  if(document.activeElement.id==="custom")
-   openCustom();
-  else
-   openMirror();
+
+ if(e.key==="Enter"){
+  if(document.activeElement.className==="movie"){
+   document.activeElement.click();
+  }
  }
- else if(k==="0"||e.keyCode===48){
-  document.getElementById("custom").focus();
- }
+
 });
 
-window.openCustom=openCustom;
-window.reset=reset;
-render();
+loadMovies(true);
 
-})();
 </script>
+
 </body>
-</html>
+ </html>
+ 
