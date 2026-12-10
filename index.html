@@ -3,101 +3,94 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>NETMIRROR ITEL</title>
 
 <style>
 *{box-sizing:border-box}
-
 html,body{
  margin:0;
- padding:0;
  width:100%;
  height:100%;
+ overflow:hidden;
  background:#080808;
  color:white;
  font-family:Arial,sans-serif;
- overflow:hidden;
 }
-
 header{
- height:22px;
+ height:21px;
  background:#b00019;
  text-align:center;
- font-size:13px;
- font-weight:bold;
  padding:4px;
+ font-size:12px;
+ font-weight:bold;
 }
-
-#toolbar{
- height:29px;
+#tools{
+ height:27px;
  background:#191919;
  display:flex;
  align-items:center;
  justify-content:space-around;
 }
-
-button,select{
- background:#a90018;
+button{
+ background:#b00019;
  color:white;
  border:1px solid #555;
- font-size:9px;
  padding:5px 3px;
+ font-size:9px;
 }
-
 #viewer{
  position:absolute;
- top:51px;
- bottom:29px;
+ top:48px;
+ bottom:27px;
  left:0;
  right:0;
  overflow:hidden;
- background:#fff;
-}
-
-#scaled{
- position:absolute;
- left:0;
- top:0;
- transform-origin:top left;
- width:100%;
- height:100%;
-}
-
-#site{
- display:block;
- width:100%;
- height:100%;
- border:0;
  background:white;
 }
-
+#site{
+ display:block;
+ border:0;
+ transform-origin:top left;
+}
 #footer{
  position:absolute;
  bottom:0;
- height:29px;
+ height:27px;
  width:100%;
  background:#191919;
- color:#ddd;
- font-size:8px;
  text-align:center;
- padding:4px 1px;
+ padding:4px 0;
+ font-size:8px;
+ color:#ddd;
 }
-
-#notice{
+#home{
  position:absolute;
- top:51px;
- left:2px;
- right:2px;
+ inset:48px 0 27px;
+ overflow-y:auto;
+ background:#090909;
+ padding:5px;
+}
+.option{
+ padding:9px 5px;
+ margin:4px 0;
+ border:1px solid #444;
+ background:#202020;
+ font-size:10px;
+}
+.option.active{
+ background:#72000e;
+ border:2px solid #ff4050;
+}
+#url{
+ width:98%;
+ padding:7px 2px;
  background:#222;
  color:white;
+ border:1px solid #555;
  font-size:9px;
- padding:4px;
- text-align:center;
- z-index:5;
 }
-
-.hidden{display:none}
+.hidden{display:none!important}
 </style>
 </head>
 
@@ -105,43 +98,39 @@ button,select{
 
 <header>NETMIRROR MINI</header>
 
-<div id="toolbar">
- <button onclick="goHome()">HOME</button>
+<div id="tools">
+ <button onclick="focusSite()">FOCUS</button>
  <button onclick="zoom(-1)">ZOOM -</button>
- <select id="zoom" onchange="setZoom(this.value)">
-  <option value="25">25%</option>
-  <option value="33">33%</option>
-  <option value="40">40%</option>
-  <option value="50" selected>50%</option>
-  <option value="67">67%</option>
-  <option value="100">100%</option>
- </select>
  <button onclick="zoom(1)">ZOOM +</button>
+ <button onclick="goHome()">HOME</button>
 </div>
 
-<div id="viewer">
- <div id="scaled">
-  <iframe id="site"
-   title="Website Viewer"
-   allow="fullscreen; autoplay"
-   referrerpolicy="no-referrer">
-  </iframe>
+<div id="home">
+ <div style="color:#ff4050;padding:5px">SELECT MIRROR</div>
+ <div id="menu"></div>
+ <div style="padding:5px 0">
+  <input id="url" placeholder="Enter website URL">
+  <button onclick="openCustom()">OPEN</button>
  </div>
 </div>
 
-<div id="notice">
- Choose a website to start
+<div id="viewer" class="hidden">
+ <iframe id="site" tabindex="0"
+ title="NetMirror Website"
+ allow="autoplay; fullscreen"
+ referrerpolicy="no-referrer">
+ </iframe>
 </div>
 
 <div id="footer">
- UP/DOWN: BROWSER NAVIGATION
- <br>OK: SELECT | BACK: BROWSER BACK
+ UP/DOWN: SELECT OR SCROLL
+ <br>OK: OPEN | BACK: HOME
 </div>
 
 <script>
 (function(){
 
-var addresses=[
+var urls=[
  "https://net11.cc",
  "https://net77.cc",
  "https://net12.cc",
@@ -149,161 +138,158 @@ var addresses=[
  "https://net79.cc"
 ];
 
-var current=0;
+var selected=0;
 var scale=0.50;
-
-var frame=document.getElementById("site");
-var scaled=document.getElementById("scaled");
+var home=document.getElementById("home");
 var viewer=document.getElementById("viewer");
-var notice=document.getElementById("notice");
-var zoomBox=document.getElementById("zoom");
+var frame=document.getElementById("site");
+var menu=document.getElementById("menu");
+
+function render(){
+
+ menu.innerHTML="";
+
+ for(var i=0;i<urls.length;i++){
+
+  var d=document.createElement("div");
+
+  d.className="option"+
+  (i===selected?" active":"");
+
+  d.innerHTML="NETMIRROR "+(i+1);
+
+  d.onclick=(function(n){
+   return function(){
+    selected=n;
+    openSite(urls[n]);
+   };
+  })(i);
+
+  menu.appendChild(d);
+ }
+}
 
 function applyZoom(){
 
  var w=viewer.clientWidth;
  var h=viewer.clientHeight;
 
- scaled.style.width=(w/scale)+"px";
- scaled.style.height=(h/scale)+"px";
-
- scaled.style.transform="scale("+scale+")";
-
- frame.style.width="100%";
- frame.style.height="100%";
+ frame.style.width=(w/scale)+"px";
+ frame.style.height=(h/scale)+"px";
+ frame.style.transform="scale("+scale+")";
 }
 
-function setZoom(value){
+function zoom(n){
 
- scale=parseInt(value,10)/100;
+ scale+=n;
 
  if(scale<0.25)scale=0.25;
  if(scale>1)scale=1;
 
- zoomBox.value=Math.round(scale*100);
-
  applyZoom();
-
- notice.innerHTML="ZOOM "+zoomBox.value+"%";
-}
-
-function zoom(direction){
-
- var levels=[25,33,40,50,67,100];
- var now=Math.round(scale*100);
- var index=0;
-
- for(var i=0;i<levels.length;i++){
-  if(levels[i]===now)index=i;
- }
-
- index+=direction;
-
- if(index<0)index=0;
- if(index>=levels.length)index=levels.length-1;
-
- setZoom(levels[index]);
 }
 
 function openSite(url){
 
- notice.innerHTML="Loading website...";
+ home.className="hidden";
+ viewer.className="";
 
- frame.src=url;
+ applyZoom();
 
  frame.onload=function(){
-  notice.innerHTML="Website loaded. Select inside page.";
+  focusSite();
  };
 
+ frame.src=url;
 }
 
-function goHome(){
-
- frame.src="about:blank";
-
- notice.innerHTML="Select a website";
-
- showHome();
-}
-
-function showHome(){
-
- var menu=
- '<div style="padding:8px;color:black;font-family:Arial">' +
- '<h3 style="font-size:13px">NETMIRROR</h3>';
-
- for(var i=0;i<addresses.length;i++){
-  menu+='<p><button style="width:100%" onclick="parent.openMirror('+i+')">MIRROR '+(i+1)+'</button></p>';
- }
-
- menu+='<p><input id="customURL" placeholder="Website URL" style="width:100%;padding:7px"></p>';
- menu+='<button onclick="parent.openCustom()">OPEN CUSTOM URL</button>';
- menu+='</div>';
-
- var doc=frame.contentDocument;
-
- if(doc){
-  doc.open();
-  doc.write(menu);
-  doc.close();
- }
-}
-
-window.openMirror=function(index){
-
- current=index;
- openSite(addresses[index]);
-
-};
-
-window.openCustom=function(){
-
- var doc=frame.contentDocument;
- if(!doc)return;
-
- var field=doc.getElementById("customURL");
- if(!field)return;
-
- var url=field.value.replace(/^\s+|\s+$/g,"");
-
- if(!url){
-  notice.innerHTML="Enter website address";
-  return;
- }
-
- if(!/^https?:\/\//i.test(url)){
-  url="https://"+url;
- }
+function focusSite(){
 
  try{
-  var parsed=new URL(url);
+  frame.focus();
+  frame.contentWindow.focus();
+ }catch(e){}
+
+}
+
+function openCustom(){
+
+ var u=document.getElementById("url").value;
+ u=u.replace(/^\s+|\s+$/g,"");
+
+ if(!u)return;
+
+ if(!/^https?:\/\//i.test(u))
+  u="https://"+u;
+
+ try{
+  var parsed=new URL(u);
 
   if(parsed.protocol!=="https:" &&
      parsed.protocol!=="http:")return;
 
   openSite(parsed.href);
 
- }catch(e){
-  notice.innerHTML="Invalid URL";
- }
+ }catch(e){}
 
-};
+}
 
-window.goHome=goHome;
-window.zoom=zoom;
-window.setZoom=setZoom;
+function goHome(){
+
+ frame.src="about:blank";
+ viewer.className="hidden";
+ home.className="";
+ selected=0;
+ render();
+
+}
 
 document.addEventListener("keydown",function(e){
 
- if(e.key==="Escape" || e.keyCode===27){
-  goHome();
+ if(viewer.className!=="hidden"){
+
+  // Do not intercept UP/DOWN inside the website.
+  if(e.key==="Escape" || e.keyCode===27){
+   goHome();
+  }
+
+  return;
+ }
+
+ if(e.key==="ArrowDown"||e.keyCode===40){
+  e.preventDefault();
+  selected++;
+  if(selected>=urls.length)selected=urls.length-1;
+  render();
+ }
+
+ else if(e.key==="ArrowUp"||e.keyCode===38){
+  e.preventDefault();
+  selected--;
+  if(selected<0)selected=0;
+  render();
+ }
+
+ else if(e.key==="Enter"||e.keyCode===13){
+  openSite(urls[selected]);
+ }
+
+ else if(e.key==="0"||e.keyCode===48){
+  document.getElementById("url").focus();
  }
 
 });
 
-window.addEventListener("resize",applyZoom);
+window.addEventListener("resize",function(){
+ if(viewer.className!=="hidden")applyZoom();
+});
 
-applyZoom();
-showHome();
+window.focusSite=focusSite;
+window.zoom=zoom;
+window.goHome=goHome;
+window.openCustom=openCustom;
+
+render();
 
 })();
 </script>
