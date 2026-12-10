@@ -3,154 +3,175 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
-<title>NETMIRROR DIRECT</title>
+<meta name="viewport"
+content="width=128, initial-scale=1, maximum-scale=1, user-scalable=no">
+
+<title>NETMIRROR</title>
 
 <style>
-*{box-sizing:border-box}
-body{
+*{
+ box-sizing:border-box;
+}
+
+html,body{
  margin:0;
+ padding:0;
+ width:100%;
+ min-width:128px;
+ max-width:128px;
  background:#080808;
  color:#fff;
  font-family:Arial,sans-serif;
- font-size:12px;
+ font-size:10px;
+ overflow-x:hidden;
 }
+
 header{
- background:#b60019;
- padding:14px 5px;
+ width:100%;
+ height:25px;
+ background:#b00019;
  text-align:center;
- font-size:20px;
+ padding:6px 0;
+ font-size:13px;
  font-weight:bold;
 }
-header span{color:#fff}
-.sub{
+
+.statusbar{
+ height:15px;
  background:#191919;
- text-align:center;
- padding:6px;
  color:#aaa;
- font-size:10px;
+ text-align:center;
+ padding:3px 0;
+ font-size:8px;
 }
+
 h3{
- margin:12px 8px 7px;
- color:#ff3949;
- font-size:13px;
+ font-size:10px;
+ color:#ff4050;
+ margin:7px 5px 4px;
 }
+
 .item{
- margin:5px;
- padding:12px 8px;
- background:#1b1b1b;
+ width:calc(100% - 8px);
+ margin:3px 4px;
+ padding:7px 5px;
+ min-height:25px;
+ background:#191919;
  border:1px solid #333;
+ font-size:10px;
  overflow:hidden;
 }
+
 .item.active{
- background:#65000d;
- border:1px solid #ff2638;
+ background:#68000d;
+ border:1px solid #ff3045;
 }
+
 .item small{
  display:block;
+ font-size:8px;
  color:#aaa;
- margin-top:5px;
- font-size:10px;
+ margin-top:3px;
 }
-button{
- background:#c00019;
- color:white;
- border:0;
- padding:10px;
- margin:3px;
- font-size:11px;
-}
+
 input{
  display:block;
- width:94%;
- margin:8px 3%;
- padding:10px;
- background:#202020;
+ width:120px;
+ height:23px;
+ margin:5px 4px;
+ padding:3px;
+ background:#222;
  color:white;
  border:1px solid #555;
-}
-#status{
- padding:10px;
- color:#ccc;
- text-align:center;
- min-height:32px;
-}
-footer{
- position:sticky;
- bottom:0;
- background:#171717;
- padding:8px 3px;
- color:#aaa;
- text-align:center;
  font-size:9px;
 }
-.hidden{display:none}
+
+button{
+ background:#b00019;
+ color:white;
+ border:0;
+ padding:6px 5px;
+ margin:2px;
+ font-size:9px;
+}
+
+.actions{
+ text-align:center;
+}
+
+#status{
+ text-align:center;
+ color:#ccc;
+ font-size:8px;
+ padding:5px 2px;
+ min-height:22px;
+}
+
+footer{
+ width:100%;
+ background:#191919;
+ color:#aaa;
+ text-align:center;
+ font-size:8px;
+ padding:5px 0;
+}
+
+.hidden{
+ display:none;
+}
 </style>
 </head>
 
 <body>
 
-<header>NET<span>MIRROR</span></header>
+<header>NETMIRROR</header>
 
-<div class="sub">
- DIRECT CINEMA LAUNCHER
- <br>ITEL SUPER GURU 4G
+<div class="statusbar">
+ ITEL 4G | 128x160
 </div>
 
 <h3>SELECT MIRROR</h3>
 
 <div id="list"></div>
 
-<h3>CUSTOM WEBSITE</h3>
+<h3>CUSTOM URL</h3>
 
 <input id="custom"
 type="text"
-placeholder="Enter website URL">
+placeholder="Enter website">
 
-<div style="text-align:center">
-<button onclick="openCustom()">OPEN URL</button>
-<button onclick="refresh()">REFRESH</button>
+<div class="actions">
+<button onclick="openCustom()">OPEN</button>
+<button onclick="render()">REFRESH</button>
 </div>
 
 <div id="status">
-Select a mirror and press OK
+UP/DOWN SELECT<br>OK OPEN
 </div>
 
 <footer>
-UP/DOWN SELECT | OK OPEN
-<br>0 CUSTOM URL | BACK HOME
+LEFT/RIGHT: MENU<br>
+0: URL | BACK: HOME
 </footer>
 
 <script>
 (function(){
 
 var mirrors=[
- {
-  name:"NETMIRROR 1",
-  url:"https://net11.cc"
- },
- {
-  name:"NETMIRROR 2",
-  url:"https://net77.cc"
- },
- {
-  name:"NETMIRROR 3",
-  url:"https://net12.cc"
- },
- {
-  name:"NETMIRROR 4",
-  url:"https://net78.cc"
- },
- {
-  name:"NETMIRROR 5",
-  url:"https://net79.cc"
- }
+{name:"NETMIRROR 1",url:"https://net11.cc"},
+{name:"NETMIRROR 2",url:"https://net77.cc"},
+{name:"NETMIRROR 3",url:"https://net12.cc"},
+{name:"NETMIRROR 4",url:"https://net78.cc"},
+{name:"NETMIRROR 5",url:"https://net79.cc"}
 ];
 
 var selected=0;
-
 var list=document.getElementById("list");
 var status=document.getElementById("status");
+
+function msg(t){
+ status.innerHTML=t;
+}
 
 function render(){
 
@@ -158,16 +179,15 @@ function render(){
 
  for(var i=0;i<mirrors.length;i++){
 
-  var div=document.createElement("div");
+  var d=document.createElement("div");
 
-  div.className="item"+
-   (i===selected?" active":"");
+  d.className="item"+
+  (i===selected?" active":"");
 
-  div.innerHTML=
-   mirrors[i].name+
-   "<small>"+mirrors[i].url+"</small>";
+  d.innerHTML=mirrors[i].name+
+  "<small>"+mirrors[i].url+"</small>";
 
-  div.onclick=(function(n){
+  d.onclick=(function(n){
    return function(){
     selected=n;
     render();
@@ -175,60 +195,8 @@ function render(){
    };
   })(i);
 
-  list.appendChild(div);
+  list.appendChild(d);
  }
-}
-
-function showStatus(t){
- status.innerHTML=t;
-}
-
-function openMirror(){
-
- var m=mirrors[selected];
-
- if(!m)return;
-
- showStatus("Opening "+m.name);
-
- // Open selected website in the browser.
- window.location.href=m.url;
-}
-
-function openCustom(){
-
- var url=document.getElementById("custom").value;
-
- url=url.replace(/^\s+|\s+$/g,"");
-
- if(!url){
-  showStatus("Enter a website address");
-  return;
- }
-
- if(!/^https?:\/\//i.test(url)){
-  url="https://"+url;
- }
-
- try{
-  var parsed=new URL(url);
-
-  if(parsed.protocol!=="https:" &&
-     parsed.protocol!=="http:"){
-   showStatus("Invalid website");
-   return;
-  }
-
-  window.location.href=parsed.href;
-
- }catch(e){
-  showStatus("Invalid URL");
- }
-}
-
-function refresh(){
- render();
- showStatus("Launcher refreshed");
 }
 
 function move(n){
@@ -241,6 +209,48 @@ function move(n){
  selected=mirrors.length-1;
 
  render();
+}
+
+function openMirror(){
+
+ var m=mirrors[selected];
+
+ if(!m)return;
+
+ msg("Opening...");
+
+ window.location.href=m.url;
+}
+
+function openCustom(){
+
+ var url=document.getElementById("custom").value;
+
+ url=url.replace(/^\s+|\s+$/g,"");
+
+ if(!url){
+  msg("Enter URL");
+  return;
+ }
+
+ if(!/^https?:\/\//i.test(url)){
+  url="https://"+url;
+ }
+
+ try{
+  var u=new URL(url);
+
+  if(u.protocol!=="https:" &&
+     u.protocol!=="http:"){
+   msg("Invalid URL");
+   return;
+  }
+
+  window.location.href=u.href;
+
+ }catch(e){
+  msg("Invalid URL");
+ }
 }
 
 document.addEventListener("keydown",function(e){
@@ -267,16 +277,24 @@ document.addEventListener("keydown",function(e){
  }
 
  else if(k==="0"||e.keyCode===48){
-
   document.getElementById("custom").focus();
-  showStatus("Enter website address");
+  msg("Enter URL");
  }
 
  else if(k==="Escape"||e.keyCode===27){
-
   selected=0;
   render();
-  showStatus("Home");
+  msg("HOME");
+ }
+
+ else if(k==="ArrowLeft"||e.keyCode===37){
+  selected=0;
+  render();
+ }
+
+ else if(k==="ArrowRight"||e.keyCode===39){
+  selected=mirrors.length-1;
+  render();
  }
 
 });
