@@ -5,34 +5,36 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
 <title>MINI CINEMA</title>
+
 <style>
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;width:100%;height:100%;overflow:hidden;background:#080808;color:#fff;font-family:Arial,sans-serif}
 #app{height:100%;height:100dvh;width:100%;display:flex;flex-direction:column;overflow:hidden}
-header{height:32px;min-height:32px;background:#080808;border-bottom:1px solid #292929;display:flex;align-items:center;justify-content:space-between;padding:0 7px}
-.logo{font-size:15px;font-weight:bold;color:#e50914;letter-spacing:-.5px}
+header{height:34px;min-height:34px;background:#080808;border-bottom:1px solid #333;display:flex;align-items:center;justify-content:space-between;padding:0 6px}
+.logo{font-size:15px;font-weight:bold;color:#e50914}
 .small{font-size:8px;color:#aaa}
 #content{flex:1;min-height:0;overflow-x:hidden;overflow-y:auto;padding-bottom:8px}
-.screen{display:none}.screen.active{display:block}
-.hero{height:116px;position:relative;background:#202020;overflow:hidden}
-.hero img{width:100%;height:100%;object-fit:cover;opacity:.5}
+.screen{display:none}
+.screen.active{display:block}
+.hero{height:110px;position:relative;background:#202020;overflow:hidden}
+.hero img{width:100%;height:100%;object-fit:cover;opacity:.45}
 .shade{position:absolute;inset:0;background:linear-gradient(0deg,#080808,transparent)}
-.hero-info{position:absolute;bottom:7px;left:7px;right:5px}
-.tag{font-size:7px;color:#e50914;font-weight:bold;letter-spacing:1px}
+.hero-info{position:absolute;bottom:6px;left:7px;right:5px}
+.tag{font-size:7px;color:#e50914;font-weight:bold}
 .hero-title{font-size:14px;font-weight:bold;margin:3px 0}
 .hero-desc{font-size:8px;color:#ddd;max-height:18px;overflow:hidden}
-button{background:#292929;color:#fff;border:1px solid #444;border-radius:3px;padding:6px 8px;margin:2px;font-size:9px;cursor:pointer}
-button:focus{outline:2px solid #e50914;outline-offset:1px}
+button{background:#292929;color:#fff;border:1px solid #555;border-radius:3px;padding:7px 8px;margin:2px;font-size:9px;cursor:pointer}
+button:focus,.poster-card:focus{outline:2px solid #ff2430;outline-offset:1px}
 .red{background:#e50914;border-color:#e50914}
 .white{background:#fff;color:#111}
-.status{padding:5px 7px;color:#aaa;font-size:8px;line-height:1.5}
+.status{padding:5px 7px;color:#aaa;font-size:8px;line-height:1.5;overflow-wrap:anywhere}
 .heading{font-size:11px;font-weight:bold;padding:7px 6px 3px}
 .catrow{display:flex;overflow-x:auto;white-space:nowrap;padding:4px;scrollbar-width:none}
 .catrow button{flex:none;border-radius:15px;font-size:8px}
 .catrow button.active{background:#fff;color:#111}
 .rail{display:flex;gap:5px;overflow-x:auto;padding:4px 6px 8px;scrollbar-width:none}
-.poster-card{flex:0 0 65px;width:65px;min-width:65px;cursor:pointer}
-.poster{width:65px;height:88px;object-fit:cover;background:#222;border-radius:3px}
+.poster-card{flex:0 0 65px;width:65px;min-width:65px;background:transparent;border:0;padding:0;margin:0;text-align:left}
+.poster{width:65px;height:88px;object-fit:cover;background:#222;border-radius:3px;display:block}
 .poster-name{font-size:8px;line-height:1.2;margin-top:3px;max-height:20px;overflow:hidden}
 .poster-year{font-size:7px;color:#999;margin-top:2px}
 .movie-list{padding:0 6px}
@@ -46,26 +48,29 @@ input{width:calc(100% - 12px);margin:6px;padding:9px;background:#191919;color:#f
 .info{margin:7px;padding:9px;background:#191919;font-size:9px;line-height:1.6;color:#ccc}
 .player{padding:7px}
 .player-title{font-size:11px;font-weight:bold;margin-bottom:7px;overflow-wrap:anywhere}
-iframe,video{width:100%;height:150px;border:0;background:#000}
-.note{font-size:8px;color:#aaa;line-height:1.5;margin-top:5px}
+iframe,video{width:100%;height:145px;border:0;background:#000}
+.note{font-size:8px;color:#aaa;line-height:1.5;margin-top:5px;overflow-wrap:anywhere}
 .empty{font-size:9px;color:#aaa;padding:12px 7px}
-.source-button{display:block;width:calc(100% - 12px);margin:5px 6px;text-align:left;padding:8px}
-.bottom{height:36px;min-height:36px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#111;border-top:1px solid #333}
+.source-button{display:block;width:calc(100% - 12px);margin:5px 6px;text-align:left;padding:9px}
+.bottom{height:38px;min-height:38px;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));background:#111;border-top:1px solid #333}
 .bottom button{width:100%;min-width:0;margin:0;border:0;border-radius:0;background:transparent;color:#aaa;padding:2px 0;font-size:7px}
 .bottom button.active{color:#fff;border-top:2px solid #e50914}
-.navicon{display:block;font-size:12px;line-height:14px}
+.navicon{display:block;font-size:13px;line-height:15px}
 .progress{height:3px;background:#222;margin:0 7px}
 .progress span{display:block;height:3px;background:#e50914;width:0}
 @media(max-width:180px){
- .logo{font-size:12px}.hero{height:100px}.hero-title{font-size:12px}
- .poster-card{flex-basis:56px;width:56px;min-width:56px}
- .poster{width:56px;height:76px}
- iframe,video{height:115px}
- .bottom{height:33px;min-height:33px}
- .bottom button{font-size:6px}
+.logo{font-size:12px}
+.hero{height:95px}
+.hero-title{font-size:12px}
+.poster-card{flex-basis:55px;width:55px;min-width:55px}
+.poster{width:55px;height:75px}
+iframe,video{height:110px}
+.bottom{height:34px;min-height:34px}
+.bottom button{font-size:6px}
 }
 </style>
 </head>
+
 <body>
 <div id="app">
 
@@ -81,74 +86,57 @@ iframe,video{width:100%;height:150px;border:0;background:#000}
   <img id="heroImg" src="" alt="">
   <div class="shade"></div>
   <div class="hero-info">
-   <div class="tag">MINI CINEMA ORIGINAL</div>
+   <div class="tag">MINI CINEMA</div>
    <div class="hero-title" id="heroTitle">Welcome to Cinema</div>
-   <div class="hero-desc" id="heroDesc">Discover free movie collections</div>
-   <button class="white" onclick="playFeatured()">▶ PLAY</button>
-   <button onclick="saveFeatured()">+ LIST</button>
+   <div class="hero-desc" id="heroDesc">Load a movie library to begin</div>
+   <button class="white" data-action="play-featured">▶ PLAY</button>
+   <button data-action="save-featured">+ LIST</button>
   </div>
  </div>
 
- <div class="status" id="status">Ready. Load a movie source.</div>
+ <div class="status" id="status">Welcome. Open SOURCES to load movies.</div>
  <div class="progress"><span id="progressBar"></span></div>
 
- <div class="heading">📚 MOVIE SOURCES</div>
+ <div class="heading">📚 CATEGORIES</div>
  <div class="catrow" id="categories"></div>
 
- <div class="heading">🔥 TRENDING</div>
- <div class="rail" id="trending"></div>
-
- <div class="heading">🎬 SOUTH / HINDI DUBBED</div>
- <div class="rail" id="south"></div>
-
- <div class="heading">😂 COMEDY</div>
- <div class="rail" id="comedy"></div>
-
- <div class="heading">⚡ ACTION & THRILLER</div>
- <div class="rail" id="action"></div>
-
- <div class="heading">❤️ FAMILY & ROMANCE</div>
- <div class="rail" id="family"></div>
-
- <div class="heading">👑 CLASSICS</div>
- <div class="rail" id="classics"></div>
-
- <div class="heading">ALL MOVIES</div>
+ <div class="heading">🔥 ALL MOVIES</div>
  <div id="allMovies" class="movie-list"></div>
  <div style="text-align:center">
-  <button class="red" onclick="loadMore()">LOAD MORE</button>
+  <button class="red" data-action="load-more">LOAD MORE</button>
  </div>
 </section>
 
 <section id="search" class="screen">
- <div class="heading">SEARCH ALL MOVIES</div>
- <input id="searchInput" placeholder="Movie / language / category">
- <button class="red" onclick="searchMovies()">SEARCH</button>
- <button onclick="clearSearch()">CLEAR</button>
+ <div class="heading">SEARCH MOVIES</div>
+ <input id="searchInput" placeholder="Movie / language">
+ <button class="red" data-action="search">SEARCH</button>
+ <button data-action="clear-search">CLEAR</button>
  <div id="searchResults" class="movie-list"></div>
 </section>
 
 <section id="sources" class="screen">
  <div class="heading">ADD MOVIE LIBRARIES</div>
  <div class="info">
-  Load each source separately. Large playlists may take time and some sources may be blocked by your browser.
+  Select a source. Internet connection is required. Some sources may be blocked by the phone browser.
  </div>
- <button class="source-button" onclick="loadJSON('themovie')">1. HINDI + SOUTH DUBBED – THE MOVIE THING</button>
- <button class="source-button" onclick="loadJSON('dailyall')">2. DAILY MOVIES – ALL LANGUAGES JSON</button>
- <button class="source-button" onclick="loadJSON('dailyhindi')">3. DAILY MOVIES – HINDI</button>
- <button class="source-button" onclick="loadJSON('dailymarathi')">4. DAILY MOVIES – MARATHI</button>
- <button class="source-button" onclick="loadJSON('dailyenglish')">5. DAILY MOVIES – ENGLISH</button>
- <button class="source-button" onclick="loadJSON('dailytamil')">6. DAILY MOVIES – TAMIL</button>
- <button class="source-button" onclick="loadJSON('dailytelugu')">7. DAILY MOVIES – TELUGU</button>
- <button class="source-button" onclick="loadJSON('dailykannada')">8. DAILY MOVIES – KANNADA</button>
- <button class="source-button" onclick="loadJSON('dailycartoons')">9. DAILY MOVIES – CARTOONS</button>
- <button class="source-button" onclick="loadM3U('nexonic')">10. NEXONIC – 5,000+ FREE MOVIES</button>
- <button class="source-button" onclick="loadM3U('legal')">11. LEGAL FREE PLAYLIST – 900+ MOVIES</button>
- <button class="source-button" onclick="loadM3U('openmedia')">12. OPEN MEDIA – FILMS & DOCUMENTARIES</button>
+
+ <button class="source-button" data-action="json" data-source="themovie">1. HINDI + SOUTH – THE MOVIE THING</button>
+ <button class="source-button" data-action="json" data-source="dailyall">2. DAILY MOVIES – ALL LANGUAGES</button>
+ <button class="source-button" data-action="json" data-source="dailyhindi">3. DAILY MOVIES – HINDI</button>
+ <button class="source-button" data-action="json" data-source="dailymarathi">4. DAILY MOVIES – MARATHI</button>
+ <button class="source-button" data-action="json" data-source="dailyenglish">5. DAILY MOVIES – ENGLISH</button>
+ <button class="source-button" data-action="json" data-source="dailytamil">6. DAILY MOVIES – TAMIL</button>
+ <button class="source-button" data-action="json" data-source="dailytelugu">7. DAILY MOVIES – TELUGU</button>
+ <button class="source-button" data-action="json" data-source="dailykannada">8. DAILY MOVIES – KANNADA</button>
+ <button class="source-button" data-action="json" data-source="dailycartoons">9. DAILY MOVIES – CARTOONS</button>
+ <button class="source-button" data-action="m3u" data-source="nexonic">10. NEXONIC – MOVIE PLAYLIST</button>
+ <button class="source-button" data-action="m3u" data-source="legal">11. LEGAL FREE PLAYLIST</button>
+ <button class="source-button" data-action="m3u" data-source="openmedia">12. OPEN MEDIA</button>
+
  <div class="status" id="sourceStatus">No source loaded yet.</div>
  <div class="info">
-  <b>Source information</b><br>
-  The catalogs are external repositories. This app does not host movie files. Verify individual video rights and availability.
+  MINI CINEMA does not host video files. Availability and playback depend on each source.
  </div>
 </section>
 
@@ -161,40 +149,39 @@ iframe,video{width:100%;height:150px;border:0;background:#000}
  <div class="player">
   <div class="player-title" id="playerTitle">NOW PLAYING</div>
   <div id="playerBox"></div>
-  <button onclick="closePlayer()">← BACK</button>
-  <button class="red" onclick="openExternal()">OPEN SOURCE</button>
-  <div class="note" id="playerNote">
-   Playback depends on browser support and source availability.
-  </div>
+  <button data-action="back-player">← BACK</button>
+  <button class="red" data-action="external">OPEN SOURCE</button>
+  <div class="note" id="playerNote">Playback depends on browser and source support.</div>
  </div>
 </section>
 
 <section id="info" class="screen">
  <div class="heading">ABOUT MINI CINEMA</div>
  <div class="info">
-  <b>MINI CINEMA</b><br>
-  Netflix-inspired multi-source movie browser for small screens.
+  MINI CINEMA – Multi-source movie browser.
   <br><br>
-  JSON catalog + M3U playlist parser + YouTube + MP4 + supported HLS.
+  JSON + M3U + YouTube + MP4 + supported HLS.
   <br><br>
-  <button onclick="showPage('sources')">ADD MOVIE SOURCES</button>
-  <button onclick="clearCatalog()">CLEAR MOVIE CATALOG</button>
+  <button data-action="page" data-page="sources">ADD MOVIE SOURCES</button>
+  <button data-action="clear-catalog">CLEAR MOVIE CATALOG</button>
  </div>
 </section>
 
 </div>
 
 <nav class="bottom">
- <button id="navhome" class="active" onclick="showPage('home')"><span class="navicon">⌂</span>HOME</button>
- <button id="navsearch" onclick="showPage('search')"><span class="navicon">⌕</span>SEARCH</button>
- <button id="navsources" onclick="showPage('sources')"><span class="navicon">▤</span>SOURCES</button>
- <button id="navsaved" onclick="showPage('saved')"><span class="navicon">＋</span>MY LIST</button>
+ <button id="navhome" class="active" data-action="page" data-page="home"><span class="navicon">⌂</span>HOME</button>
+ <button id="navsearch" data-action="page" data-page="search"><span class="navicon">⌕</span>SEARCH</button>
+ <button id="navsources" data-action="page" data-page="sources"><span class="navicon">▤</span>SOURCES</button>
+ <button id="navsaved" data-action="page" data-page="saved"><span class="navicon">＋</span>MY LIST</button>
 </nav>
 
 </div>
 
 <script>
-/* MINI CINEMA MULTI-SOURCE ENGINE */
+(function(){
+
+"use strict";
 
 var URLS={
  themovie:"https://raw.githubusercontent.com/ahujagenie/themovie-thing/main/app/src/main/assets/movies.json",
@@ -215,183 +202,315 @@ var movies=[];
 var featured=null;
 var currentMovie=null;
 var offset=0;
-var PAGE=18;
+var PAGE=12;
 var activeCategory="ALL";
-var categories=["ALL","HINDI","MARATHI","ENGLISH","SOUTH","COMEDY","ACTION","FAMILY","HORROR","CLASSICS","ANIMATION","DOCUMENTARY"];
 var loading=false;
 var loadedSources={};
-var requestNumber=0;
+var lastActivation=0;
 
-function E(id){return document.getElementById(id)}
-function S(v){return v===undefined||v===null?"":String(v)}
+var categories=[
+ "ALL","HINDI","MARATHI","ENGLISH","SOUTH",
+ "COMEDY","ACTION","FAMILY","HORROR",
+ "CLASSICS","ANIMATION","DOCUMENTARY"
+];
+
+function E(id){
+ return document.getElementById(id);
+}
+
+function str(v){
+ return v===undefined||v===null?"":String(v);
+}
+
 function esc(v){
- return S(v).replace(/[&<>"']/g,function(c){
-  return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
+ return str(v).replace(/[&<>"']/g,function(c){
+  return {
+   "&":"&amp;","<":"&lt;",">":"&gt;",
+   '"':"&quot;","'":"&#39;"
+  }[c];
  });
 }
-function safe(v){return S(v).replace(/\\/g,"\\\\").replace(/'/g,"\\'")}
-function getId(m){return S(m.id||m.youtubeId||m.url)}
-function getVideo(m){return S(m.youtubeId||m.youtube_id||m.videoId||m.url||m.stream||m.video||"")}
-function getTitle(m){return S(m.title||m.name||m.movie||"Untitled")}
-function getCat(m){return S(m.category||m.group||m.groupTitle||m.language||"Movies")}
+
+function getTitle(m){
+ return str(m.title||m.name||m.movie||m.movieName||"Untitled");
+}
+
+function getCat(m){
+ return str(m.category||m.group||m.groupTitle||m.language||"Movies");
+}
+
+function getVideo(m){
+ return str(
+  m.youtubeId||m.youtube_id||m.videoId||
+  m.video_url||m.youtube_url||m.url||
+  m.stream||m.video||m.link||""
+ );
+}
+
+function getId(m){
+ return str(m.id||getVideo(m)||getTitle(m));
+}
+
 function getPoster(m){
- return S(m.posterUrl||m.poster||m.poster_url||m.thumbnail||m.logo||m.tvgLogo||"");
+ return str(
+  m.posterUrl||m.poster||m.poster_url||
+  m.thumbnail||m.image||m.logo||m.tvgLogo||""
+ );
 }
-function getYear(m){return S(m.year||"")}
-function isYoutube(v){return /youtube\.com|youtu\.be/i.test(v)}
+
+function getYear(m){
+ return str(m.year||"");
+}
+
 function youtubeId(v){
- var m=S(v).match(/(?:v=|youtu\.be\/|embed\/|shorts\/)([a-zA-Z0-9_-]{6,})/);
- return m?m[1]:"";
+ v=str(v).trim();
+
+ if(/^[a-zA-Z0-9_-]{11}$/.test(v))return v;
+
+ var patterns=[
+  /[?&]v=([a-zA-Z0-9_-]{11})/,
+  /youtu\.be\/([a-zA-Z0-9_-]{11})/,
+  /youtube(?:-nocookie)?\.com\/embed\/([a-zA-Z0-9_-]{11})/,
+  /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/
+ ];
+
+ for(var i=0;i<patterns.length;i++){
+  var m=v.match(patterns[i]);
+  if(m)return m[1];
+ }
+ return "";
 }
+
+function isYoutube(v){
+ return /youtube\.com|youtu\.be/i.test(str(v)) ||
+        /^[a-zA-Z0-9_-]{11}$/.test(str(v).trim());
+}
+
 function poster(m){
  var p=getPoster(m);
- var v=getVideo(m);
  if(p)return p;
- var y=youtubeId(v);
+
+ var y=youtubeId(getVideo(m));
  if(y)return "https://i.ytimg.com/vi/"+y+"/hqdefault.jpg";
+
  return "";
 }
 
 /* NAVIGATION */
+
 function showPage(name){
  var pages=["home","search","sources","saved","player","info"];
- for(var i=0;i<pages.length;i++)E(pages[i]).className="screen";
+
+ for(var i=0;i<pages.length;i++){
+  E(pages[i]).className="screen";
+ }
+
+ if(!E(name))name="home";
  E(name).className="screen active";
 
  var nav=["home","search","sources","saved"];
- for(var j=0;j<nav.length;j++)E("nav"+nav[j]).className="";
- if(nav.indexOf(name)>=0)E("nav"+name).className="active";
+
+ for(var j=0;j<nav.length;j++){
+  E("nav"+nav[j]).className="";
+ }
+
+ if(nav.indexOf(name)>=0){
+  E("nav"+name).className="active";
+ }
+
  E("content").scrollTop=0;
 
  if(name==="saved")renderSaved();
 }
 
-/* CATALOG NORMALIZATION */
+/* CATALOG */
+
 function normalizeJSON(data,source){
- var arr=Array.isArray(data)?data:
-  (data.movies||data.results||data.items||data.data||[]);
+ var arr=[];
+
+ if(Array.isArray(data)){
+  arr=data;
+ }else if(data && typeof data==="object"){
+  arr=data.movies||data.results||data.items||data.data||data.videos||[];
+
+  if(!Array.isArray(arr)){
+   if(typeof arr==="object"){
+    var keys=Object.keys(arr);
+    for(var k=0;k<keys.length;k++){
+     if(arr[keys[k]] && typeof arr[keys[k]]==="object"){
+      arr.push ? null : null;
+     }
+    }
+   }
+   arr=[];
+  }
+ }
 
  var out=[];
+
  for(var i=0;i<arr.length;i++){
   var m=arr[i];
-  if(typeof m==="string")continue;
+  if(!m||typeof m!=="object")continue;
 
-  var video=S(m.youtubeId||m.youtube_id||m.videoId||m.url||m.stream||m.video||m.link);
-  var title=S(m.title||m.name||m.movie||m.movieName);
+  var video=str(
+   m.youtubeId||m.youtube_id||m.videoId||
+   m.video_url||m.youtube_url||m.url||
+   m.stream||m.video||m.link
+  );
+
+  var title=str(m.title||m.name||m.movie||m.movieName);
 
   if(!title||!video)continue;
 
-  var id=S(m.id||m.youtubeId||m.youtube_id||video);
-  var item={
-   id:id,
+  out.push({
+   id:str(m.id||video),
    title:title,
-   category:S(m.category||m.genre||m.language||source),
-   channel:S(m.channel||m.source||source),
-   year:S(m.year||""),
-   posterUrl:S(m.posterUrl||m.poster||m.poster_url||m.thumbnail||m.image||""),
+   category:str(m.category||m.genre||m.language||source),
+   channel:str(m.channel||m.source||source),
+   year:str(m.year||""),
+   posterUrl:str(m.posterUrl||m.poster||m.poster_url||m.thumbnail||m.image||""),
    youtubeId:video,
-   description:S(m.description||""),
-   type:"auto",
-   license:S(m.license||"")
-  };
-
-  var y=youtubeId(video);
-  if(y)item.youtubeId=y;
-  out.push(item);
+   description:str(m.description||""),
+   type:"auto"
+  });
  }
+
  return out;
 }
 
-/* DUPLICATE CONTROL */
 function addMovies(list){
  var existing={};
- for(var i=0;i<movies.length;i++){
-  existing[movies[i].id]=true;
- }
  var added=0;
+
+ for(var i=0;i<movies.length;i++){
+  existing[getId(movies[i])]=true;
+ }
 
  for(var j=0;j<list.length;j++){
   var m=list[j];
-  if(!m.id)m.id=m.title+"_"+m.youtubeId;
-  if(!existing[m.id]){
+  var id=getId(m);
+
+  if(!existing[id]){
    movies.push(m);
-   existing[m.id]=true;
+   existing[id]=true;
    added++;
   }
  }
+
  if(!featured&&movies.length)featured=movies[0];
+
  return added;
 }
 
-/* FETCH TEXT */
+/* NETWORK */
+
 function getText(url,callback){
  var req=new XMLHttpRequest();
- req.open("GET",url,true);
- req.timeout=25000;
- req.onreadystatechange=function(){
-  if(req.readyState===4){
-   if(req.status>=200&&req.status<300)callback(null,req.responseText);
-   else callback("HTTP "+req.status);
-  }
- };
- req.onerror=function(){callback("Network or CORS error")};
- req.ontimeout=function(){callback("Timeout")};
- req.send();
+
+ try{
+  req.open("GET",url,true);
+  req.timeout=30000;
+
+  req.onreadystatechange=function(){
+   if(req.readyState!==4)return;
+
+   if(req.status>=200&&req.status<300){
+    callback(null,req.responseText);
+   }else{
+    callback("HTTP "+req.status);
+   }
+  };
+
+  req.onerror=function(){
+   callback("Network/CORS blocked");
+  };
+
+  req.ontimeout=function(){
+   callback("Connection timeout");
+  };
+
+  req.send();
+
+ }catch(e){
+  callback("Browser request error");
+ }
 }
 
-/* LOAD JSON SOURCE */
+function startLoading(key){
+ loading=true;
+ E("sourceStatus").textContent="Loading "+key+"...";
+ E("status").textContent="Connecting to "+key+"...";
+ E("progressBar").style.width="30%";
+}
+
+function finishError(err,key){
+ loading=false;
+ E("sourceStatus").textContent="FAILED: "+err;
+ E("status").textContent="Could not load "+key+". Try another source.";
+ E("progressBar").style.width="0%";
+}
+
 function loadJSON(key){
- if(loading){alert("Please wait for current source.");return;}
+ if(loading){
+  E("sourceStatus").textContent="Please wait. Another source is loading.";
+  return;
+ }
+
  if(loadedSources[key]){
-  E("sourceStatus").innerHTML=key+" already loaded.";
+  E("sourceStatus").textContent=key+" already loaded.";
   showPage("home");
   return;
  }
 
- loading=true;
- requestNumber++;
- var myRequest=requestNumber;
- E("sourceStatus").innerHTML="Loading "+key+"...";
- E("status").innerHTML="Loading JSON source: "+key;
- E("progressBar").style.width="25%";
+ if(!URLS[key]){
+  E("sourceStatus").textContent="Source URL not found.";
+  return;
+ }
+
+ startLoading(key);
 
  getText(URLS[key],function(err,txt){
-  if(myRequest!==requestNumber)return;
-  loading=false;
-
   if(err){
-   E("sourceStatus").innerHTML="FAILED: "+err+". Browser may block this source.";
-   E("status").innerHTML="Source failed: "+key;
-   E("progressBar").style.width="0";
+   finishError(err,key);
    return;
   }
 
   try{
    var data=JSON.parse(txt);
    var list=normalizeJSON(data,key);
-   var count=addMovies(list);
 
+   if(!list.length){
+    finishError("No compatible movie entries found",key);
+    return;
+   }
+
+   var count=addMovies(list);
    loadedSources[key]=true;
-   E("sourceStatus").innerHTML="Loaded "+count+" new entries from "+key;
-   E("status").innerHTML=movies.length+" total entries in library.";
+   loading=false;
+
+   E("sourceStatus").textContent="Loaded "+count+" new movies from "+key;
+   E("status").textContent=movies.length+" movies in library.";
    E("progressBar").style.width="100%";
+
    renderHome();
    showPage("home");
+
   }catch(e){
-   E("sourceStatus").innerHTML="JSON format error: "+e.message;
-   E("progressBar").style.width="0";
+   finishError("Invalid JSON format",key);
   }
  });
 }
 
-/* M3U PARSER */
-function parseM3U(text,source){
- var lines=text.replace(/\r/g,"").split("\n");
+/* M3U */
+
+function parseM3U(txt,source){
+ var lines=txt.replace(/\r/g,"").split("\n");
  var out=[];
  var meta=null;
 
  for(var i=0;i<lines.length;i++){
   var line=lines[i].trim();
+
   if(!line)continue;
 
   if(line.indexOf("#EXTINF:")===0){
@@ -400,100 +519,95 @@ function parseM3U(text,source){
 
    function attr(name){
     var re=new RegExp(name+'="([^"]*)"',"i");
-    var match=line.match(re);
-    return match?match[1]:"";
+    var a=line.match(re);
+    return a?a[1]:"";
    }
 
    meta={
     title:title,
     logo:attr("tvg-logo"),
     group:attr("group-title"),
-    language:attr("tvg-language"),
-    id:attr("tvg-id"),
-    description:attr("tvg-description")
+    language:attr("tvg-language")
    };
-  }else if(line.charAt(0)!=="#"){
-   if(meta){
-    var url=line;
-    var title=meta.title||url;
-    var item={
-     id:source+"_"+url,
-     title:title,
-     category:meta.group||meta.language||source,
-     channel:source,
-     year:"",
-     posterUrl:meta.logo,
-     youtubeId:url,
-     description:meta.description,
-     type:"m3u",
-     license:"Check source catalog for licence details"
-    };
-    out.push(item);
-    meta=null;
-   }
+
+  }else if(line.charAt(0)!=="#"&&meta){
+   out.push({
+    id:source+"_"+line,
+    title:meta.title||"Movie",
+    category:meta.group||meta.language||source,
+    channel:source,
+    posterUrl:meta.logo,
+    youtubeId:line,
+    type:"m3u"
+   });
+
+   meta=null;
   }
  }
+
  return out;
 }
 
-/* LOAD M3U SOURCE */
 function loadM3U(key){
- if(loading){alert("Please wait for current source.");return;}
+ if(loading){
+  E("sourceStatus").textContent="Please wait for current source.";
+  return;
+ }
+
  if(loadedSources[key]){
-  E("sourceStatus").innerHTML=key+" already loaded.";
+  E("sourceStatus").textContent=key+" already loaded.";
   showPage("home");
   return;
  }
 
- loading=true;
- requestNumber++;
- var myRequest=requestNumber;
- E("sourceStatus").innerHTML="Downloading playlist: "+key;
- E("status").innerHTML="Downloading M3U playlist...";
- E("progressBar").style.width="20%";
+ if(!URLS[key]){
+  E("sourceStatus").textContent="Source URL not found.";
+  return;
+ }
+
+ startLoading(key);
 
  getText(URLS[key],function(err,txt){
-  if(myRequest!==requestNumber)return;
-  loading=false;
-
   if(err){
-   E("sourceStatus").innerHTML="FAILED: "+err+". Check browser internet/CORS.";
-   E("status").innerHTML="Playlist could not load.";
-   E("progressBar").style.width="0";
+   finishError(err,key);
    return;
   }
 
   try{
    var list=parseM3U(txt,key);
+
+   if(!list.length){
+    finishError("No playlist entries found",key);
+    return;
+   }
+
    var count=addMovies(list);
    loadedSources[key]=true;
+   loading=false;
 
-   E("sourceStatus").innerHTML=
-    "Playlist entries: "+list.length+" | New entries: "+count;
+   E("sourceStatus").textContent=
+    "Playlist entries: "+list.length+" | New: "+count;
 
-   E("status").innerHTML=movies.length+" total entries in library.";
+   E("status").textContent=movies.length+" movies in library.";
    E("progressBar").style.width="100%";
+
    renderHome();
    showPage("home");
+
   }catch(e){
-   E("sourceStatus").innerHTML="M3U parser error: "+e.message;
+   finishError("Playlist parser error",key);
   }
  });
 }
 
-/* CATEGORY FILTER */
-function renderCategories(){
- var html="";
- for(var i=0;i<categories.length;i++){
-  html+='<button class="'+(activeCategory===categories[i]?"active":"")+
-  '" onclick="chooseCategory(\''+categories[i]+'\')">'+categories[i]+'</button>';
- }
- E("categories").innerHTML=html;
-}
+/* CATEGORY */
 
 function matchesCategory(m,c){
  if(c==="ALL")return true;
- var text=(getCat(m)+" "+getTitle(m)+" "+S(m.channel)).toLowerCase();
+
+ var text=(
+  getCat(m)+" "+getTitle(m)+" "+str(m.channel)
+ ).toLowerCase();
 
  if(c==="SOUTH")return /south|tamil|telugu|kannada|malayalam/.test(text);
  if(c==="HINDI")return /hindi|bollywood/.test(text);
@@ -506,16 +620,33 @@ function matchesCategory(m,c){
  if(c==="CLASSICS")return /classic|vintage|silent/.test(text);
  if(c==="ANIMATION")return /animation|cartoon|anime/.test(text);
  if(c==="DOCUMENTARY")return /documentary|science|history/.test(text);
+
  return true;
 }
 
 function filtered(){
  var out=[];
+
  for(var i=0;i<movies.length;i++){
-  if(matchesCategory(movies[i],activeCategory))out.push(movies[i]);
+  if(matchesCategory(movies[i],activeCategory)){
+   out.push(movies[i]);
+  }
  }
+
  return out;
 }
+
+function renderCategories(){
+ var html="";
+
+ for(var i=0;i<categories.length;i++){
+  html+='<button data-action="category" data-category="'+categories[i]+'" class="'+
+   (activeCategory===categories[i]?"active":"")+'">'+categories[i]+'</button>';
+ }
+
+ E("categories").innerHTML=html;
+}
+
 function chooseCategory(c){
  activeCategory=c;
  offset=0;
@@ -525,29 +656,39 @@ function chooseCategory(c){
 }
 
 /* MOVIE CARDS */
+
 function posterCard(m){
  var p=poster(m);
- var id=getId(m);
- return '<div class="poster-card" onclick="playMovie(\''+safe(id)+'\')">'+
- '<img class="poster" loading="lazy" src="'+esc(p)+'" alt="" onerror="this.style.visibility=\'hidden\'">'+
- '<div class="poster-name">'+esc(getTitle(m))+'</div>'+
- '<div class="poster-year">'+esc(getYear(m))+'</div></div>';
+
+ return '<button class="poster-card" data-action="play" data-id="'+
+  esc(getId(m))+'">'+
+  '<img class="poster" src="'+esc(p)+'" alt="">'+
+  '<div class="poster-name">'+esc(getTitle(m))+'</div>'+
+  '<div class="poster-year">'+esc(getYear(m))+'</div>'+
+  '</button>';
 }
 
 function listCard(m){
  var p=poster(m);
- var id=getId(m);
+
  return '<div class="movie-item">'+
- '<img loading="lazy" src="'+esc(p)+'" alt="" onerror="this.style.visibility=\'hidden\'">'+
- '<div class="details">'+
- '<div class="movie-name">'+esc(getTitle(m))+'</div>'+
- '<div class="meta">'+esc(getCat(m))+'<br>'+esc(getYear(m))+' • '+esc(m.channel)+'</div>'+
- '<div class="actions">'+
- '<button class="red" onclick="playMovie(\''+safe(id)+'\')">PLAY</button>'+
- '<button onclick="saveMovie(\''+safe(id)+'\')">+ LIST</button>'+
- '</div></div></div>';
+  '<img src="'+esc(p)+'" alt="">'+
+  '<div class="details">'+
+  '<div class="movie-name">'+esc(getTitle(m))+'</div>'+
+  '<div class="meta">'+esc(getCat(m))+' • '+esc(getYear(m))+
+  '<br>'+esc(m.channel||"")+'</div>'+
+  '<div class="actions">'+
+  '<button class="red" data-action="play" data-id="'+esc(getId(m))+'">PLAY</button>'+
+  '<button data-action="save" data-id="'+esc(getId(m))+'">+ LIST</button>'+
+  '</div></div></div>';
 }
 
-function renderRail(id,arr){
+function loadMore(){
+ var arr=filtered();
+ var end=Math.min(offset+PAGE,arr.length);
  var html="";
- for(var i=0;i<arr.length&&i<18;i++)html+=posterCar
+
+ for(var i=offset;i<end;i++){
+  html+=listCard(arr[i]);
+ }
+ 
