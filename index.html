@@ -1,118 +1,290 @@
+
 <!DOCTYPE html>
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RUTIK YOUTUBE</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1">
+<title>NETMIRROR DIRECT</title>
+
 <style>
 *{box-sizing:border-box}
 body{
-  margin:0;
-  background:#101820;
-  color:white;
-  font-family:Arial,sans-serif;
-  font-size:13px;
+ margin:0;
+ background:#080808;
+ color:#fff;
+ font-family:Arial,sans-serif;
+ font-size:12px;
 }
 header{
-  background:#d90000;
-  padding:10px 5px;
-  text-align:center;
-  font-weight:bold;
-  font-size:16px;
+ background:#b60019;
+ padding:14px 5px;
+ text-align:center;
+ font-size:20px;
+ font-weight:bold;
 }
-main{padding:9px}
-input{
-  width:100%;
-  padding:10px 5px;
-  border:2px solid #ff3333;
-  background:white;
-  color:black;
-  font-size:14px;
-  outline:none;
+header span{color:#fff}
+.sub{
+ background:#191919;
+ text-align:center;
+ padding:6px;
+ color:#aaa;
+ font-size:10px;
+}
+h3{
+ margin:12px 8px 7px;
+ color:#ff3949;
+ font-size:13px;
+}
+.item{
+ margin:5px;
+ padding:12px 8px;
+ background:#1b1b1b;
+ border:1px solid #333;
+ overflow:hidden;
+}
+.item.active{
+ background:#65000d;
+ border:1px solid #ff2638;
+}
+.item small{
+ display:block;
+ color:#aaa;
+ margin-top:5px;
+ font-size:10px;
 }
 button{
-  width:100%;
-  padding:10px 4px;
-  margin-top:8px;
-  border:0;
-  background:#e60000;
-  color:white;
-  font-weight:bold;
-  font-size:14px;
+ background:#c00019;
+ color:white;
+ border:0;
+ padding:10px;
+ margin:3px;
+ font-size:11px;
 }
-button:focus,input:focus{
-  outline:2px solid yellow;
+input{
+ display:block;
+ width:94%;
+ margin:8px 3%;
+ padding:10px;
+ background:#202020;
+ color:white;
+ border:1px solid #555;
 }
-.info{
-  margin-top:15px;
-  padding:8px;
-  background:#202d38;
-  line-height:1.5;
+#status{
+ padding:10px;
+ color:#ccc;
+ text-align:center;
+ min-height:32px;
 }
 footer{
-  text-align:center;
-  padding:10px;
-  color:#aaa;
-  font-size:10px;
+ position:sticky;
+ bottom:0;
+ background:#171717;
+ padding:8px 3px;
+ color:#aaa;
+ text-align:center;
+ font-size:9px;
 }
+.hidden{display:none}
 </style>
 </head>
+
 <body>
 
-<header>▶ RUTIK YOUTUBE</header>
+<header>NET<span>MIRROR</span></header>
 
-<main>
-  <form id="searchForm">
-    <input
-      type="text"
-      id="query"
-      placeholder="Search videos..."
-      autocomplete="off"
-    >
-    <button type="submit">SEARCH ▶</button>
-  </form>
+<div class="sub">
+ DIRECT CINEMA LAUNCHER
+ <br>ITEL SUPER GURU 4G
+</div>
 
-  <button onclick="openYouTube()">OPEN YOUTUBE</button>
+<h3>SELECT MIRROR</h3>
 
-  <div class="info">
-    <b>HOW TO USE</b><br>
-    1. Enter video name.<br>
-    2. Select SEARCH.<br>
-    3. YouTube results will open.<br>
-    4. Select your video.
-  </div>
+<div id="list"></div>
 
-  <div class="info">
-    Download सुविधा YouTube च्या
-    अधिकृत Offline Download
-    पर्यायांनुसार उपलब्ध असेल.
-  </div>
-</main>
+<h3>CUSTOM WEBSITE</h3>
 
-<footer>RUTIK SYSTEMS | IT9020 EDITION</footer>
+<input id="custom"
+type="text"
+placeholder="Enter website URL">
+
+<div style="text-align:center">
+<button onclick="openCustom()">OPEN URL</button>
+<button onclick="refresh()">REFRESH</button>
+</div>
+
+<div id="status">
+Select a mirror and press OK
+</div>
+
+<footer>
+UP/DOWN SELECT | OK OPEN
+<br>0 CUSTOM URL | BACK HOME
+</footer>
 
 <script>
-function searchVideo(){
-  var q=document.getElementById("query").value.trim();
-  if(!q){
-    document.getElementById("query").focus();
-    return;
-  }
-  var url="https://www.youtube.com/results?search_query="
-          +encodeURIComponent(q);
-  window.location.href=url;
+(function(){
+
+var mirrors=[
+ {
+  name:"NETMIRROR 1",
+  url:"https://net11.cc"
+ },
+ {
+  name:"NETMIRROR 2",
+  url:"https://net77.cc"
+ },
+ {
+  name:"NETMIRROR 3",
+  url:"https://net12.cc"
+ },
+ {
+  name:"NETMIRROR 4",
+  url:"https://net78.cc"
+ },
+ {
+  name:"NETMIRROR 5",
+  url:"https://net79.cc"
+ }
+];
+
+var selected=0;
+
+var list=document.getElementById("list");
+var status=document.getElementById("status");
+
+function render(){
+
+ list.innerHTML="";
+
+ for(var i=0;i<mirrors.length;i++){
+
+  var div=document.createElement("div");
+
+  div.className="item"+
+   (i===selected?" active":"");
+
+  div.innerHTML=
+   mirrors[i].name+
+   "<small>"+mirrors[i].url+"</small>";
+
+  div.onclick=(function(n){
+   return function(){
+    selected=n;
+    render();
+    openMirror();
+   };
+  })(i);
+
+  list.appendChild(div);
+ }
 }
 
-document.getElementById("searchForm")
-.addEventListener("submit",function(e){
+function showStatus(t){
+ status.innerHTML=t;
+}
+
+function openMirror(){
+
+ var m=mirrors[selected];
+
+ if(!m)return;
+
+ showStatus("Opening "+m.name);
+
+ // Open selected website in the browser.
+ window.location.href=m.url;
+}
+
+function openCustom(){
+
+ var url=document.getElementById("custom").value;
+
+ url=url.replace(/^\s+|\s+$/g,"");
+
+ if(!url){
+  showStatus("Enter a website address");
+  return;
+ }
+
+ if(!/^https?:\/\//i.test(url)){
+  url="https://"+url;
+ }
+
+ try{
+  var parsed=new URL(url);
+
+  if(parsed.protocol!=="https:" &&
+     parsed.protocol!=="http:"){
+   showStatus("Invalid website");
+   return;
+  }
+
+  window.location.href=parsed.href;
+
+ }catch(e){
+  showStatus("Invalid URL");
+ }
+}
+
+function refresh(){
+ render();
+ showStatus("Launcher refreshed");
+}
+
+function move(n){
+
+ selected+=n;
+
+ if(selected<0)selected=0;
+
+ if(selected>=mirrors.length)
+ selected=mirrors.length-1;
+
+ render();
+}
+
+document.addEventListener("keydown",function(e){
+
+ var k=e.key;
+
+ if(k==="ArrowDown"||e.keyCode===40){
   e.preventDefault();
-  searchVideo();
+  move(1);
+ }
+
+ else if(k==="ArrowUp"||e.keyCode===38){
+  e.preventDefault();
+  move(-1);
+ }
+
+ else if(k==="Enter"||e.keyCode===13){
+
+  if(document.activeElement.id==="custom"){
+   openCustom();
+  }else{
+   openMirror();
+  }
+ }
+
+ else if(k==="0"||e.keyCode===48){
+
+  document.getElementById("custom").focus();
+  showStatus("Enter website address");
+ }
+
+ else if(k==="Escape"||e.keyCode===27){
+
+  selected=0;
+  render();
+  showStatus("Home");
+ }
+
 });
 
-function openYouTube(){
-  window.location.href="https://www.youtube.com/";
-}
+render();
+
+})();
 </script>
 
 </body>
-  </html>
+</html>
