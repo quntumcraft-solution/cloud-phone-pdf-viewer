@@ -4,7 +4,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>MINI CINEMA 4.4</title>
+<title>MINI CINEMA 4.5</title>
 
 <style>
 *{box-sizing:border-box}
@@ -25,6 +25,7 @@ button{
  border:1px solid #34445c;
  border-radius:3px;
  padding:4px 5px;
+ cursor:pointer;
 }
 button:focus,.selected{
  outline:1px solid #00e5a0;
@@ -99,6 +100,7 @@ nav button{
  padding:3px;
  text-align:center;
  overflow:hidden;
+ cursor:pointer;
 }
 .poster{
  width:100%;
@@ -131,7 +133,7 @@ nav button{
 }
 #pages button{font-size:8px}
 
-/* COMPACT MOVIE DETAILS */
+/* MOVIE DETAILS */
 #details{
  display:none;
  width:100%;
@@ -217,7 +219,6 @@ footer{
  color:#73849b;
  border-top:1px solid #26354b;
 }
-.hidden{display:none!important}
 </style>
 </head>
 
@@ -252,13 +253,12 @@ footer{
  </div>
 </div>
 
-<!-- UPDATED DETAILS SCREEN -->
 <div id="details">
  <div id="detailPoster">▶</div>
  <h3 id="detailTitle">Movie</h3>
  <p id="detailInfo"></p>
- <button class="action" onclick="openSelected()">▶ OPEN MOVIE</button>
- <button class="action" onclick="goHome()">BACK</button>
+ <button type="button" class="action" onclick="openSelected()">▶ OPEN MOVIE</button>
+ <button type="button" class="action" onclick="goHome()">BACK</button>
 </div>
 
 <div id="sourcePage">
@@ -307,8 +307,7 @@ function addProvider(){
   language:"HINDI",
   year:"Official free catalog",
   url:provider.url,
-  poster:"",
-  provider:true
+  poster:""
  }];
  render();
 }
@@ -322,7 +321,9 @@ function render(){
   var matchCat=category==="ALL" ||
    (category==="HINDI" && lang==="HINDI") ||
    (category==="DUBBED" && lang==="DUBBED");
-  return matchCat && (m.title||"").toLowerCase().indexOf(q)>=0;
+
+  return matchCat &&
+   (m.title||"").toLowerCase().indexOf(q)>=0;
  });
 
  currentFiltered=filtered;
@@ -334,6 +335,7 @@ function render(){
  if(page<0)page=0;
 
  box.innerHTML="";
+
  var start=page*perPage;
  var list=filtered.slice(start,start+perPage);
 
@@ -343,9 +345,13 @@ function render(){
 
  list.forEach(function(m,i){
   var index=start+i;
+
   var card=document.createElement("div");
   card.className="movie"+(index===selected?" selected":"");
-  card.onclick=function(){showDetails(index,filtered)};
+
+  card.onclick=function(){
+   showDetails(index);
+  };
 
   var poster=document.createElement("div");
   poster.className="poster";
@@ -379,9 +385,13 @@ function changePage(n){
  render();
 }
 
-function showDetails(index,list){
- currentMovie=list[index];
- if(!currentMovie)return;
+function showDetails(index){
+ currentMovie=currentFiltered[index];
+
+ if(!currentMovie){
+  setStatus("MOVIE NOT FOUND");
+  return;
+ }
 
  selected=index;
 
@@ -411,24 +421,48 @@ function showDetails(index,list){
  setStatus("MOVIE INFO");
 }
 
+/* UPDATED PLAY BUTTON */
 function openSelected(){
- if(!currentMovie || !currentMovie.url){
-  setStatus("NO MOVIE LINK");
+ if(!currentMovie){
+  setStatus("SELECT MOVIE FIRST");
   return;
  }
- openExternal(currentMovie.url);
+
+ var url=currentMovie.url;
+
+ if(!url){
+  setStatus("MOVIE LINK MISSING");
+  return;
+ }
+
+ openExternal(url);
 }
 
 function openExternal(url){
- if(!url || !/^https:\/\//i.test(url)){
+ url=String(url||"").replace(/^\s+|\s+$/g,"");
+
+ if(!url){
   setStatus("INVALID LINK");
   return;
  }
+
+ if(!/^https?:\/\//i.test(url)){
+  setStatus("INVALID LINK");
+  return;
+ }
+
  if(/youtube\.com|youtu\.be/i.test(url)){
   setStatus("YOUTUBE NOT ALLOWED");
   return;
  }
- window.location.href=url;
+
+ setStatus("OPENING...");
+
+ try{
+  window.location.href=url;
+ }catch(e){
+  setStatus("OPEN ERROR");
+ }
 }
 
 function goHome(){
@@ -436,6 +470,7 @@ function goHome(){
  document.getElementById("menu").style.display="flex";
  document.getElementById("details").style.display="none";
  document.getElementById("sourcePage").style.display="none";
+
  setStatus("READY");
  render();
 }
@@ -445,6 +480,7 @@ function showSources(){
  document.getElementById("menu").style.display="none";
  document.getElementById("details").style.display="none";
  document.getElementById("sourcePage").style.display="block";
+
  setStatus("SOURCE");
 }
 
@@ -468,7 +504,7 @@ function loadJSON(){
 
   var clean=data.filter(function(m){
    return m && m.title && m.url &&
-    /^https:\/\//i.test(m.url) &&
+    /^https?:\/\//i.test(m.url) &&
     !/youtube\.com|youtu\.be/i.test(m.url);
   });
 
@@ -476,6 +512,7 @@ function loadJSON(){
   category="ALL";
   page=0;
   selected=0;
+
   goHome();
   setStatus(clean.length+" LOADED");
 
@@ -487,12 +524,15 @@ function loadJSON(){
 /* KEYPAD CONTROLS */
 document.addEventListener("keydown",function(e){
  var tag=(document.activeElement.tagName||"").toLowerCase();
+
  if(tag==="input" || tag==="textarea")return;
 
  var key=e.key;
+ var detailOpen=
+  document.getElementById("details").style.display==="block";
 
  if(key==="2"){
-  if(document.getElementById("details").style.display==="block"){
+  if(detailOpen){
    goHome();
   }else{
    page=0;
@@ -501,25 +541,19 @@ document.addEventListener("keydown",function(e){
  }
 
  if(key==="8"){
-  if(document.getElementById("details").style.display!=="block"){
-   changePage(1);
-  }
+  if(!detailOpen)changePage(1);
  }
 
  if(key==="4"){
-  if(document.getElementById("details").style.display!=="block"){
-   changePage(-1);
-  }
+  if(!detailOpen)changePage(-1);
  }
 
  if(key==="6"){
-  if(document.getElementById("details").style.display!=="block"){
-   changePage(1);
-  }
+  if(!detailOpen)changePage(1);
  }
 
  if(key==="5" || key==="Enter"){
-  if(document.getElementById("details").style.display==="block"){
+  if(detailOpen){
    openSelected();
   }else{
    var cards=document.querySelectorAll(".movie");
@@ -538,6 +572,7 @@ document.addEventListener("keydown",function(e){
 
 addProvider();
 </script>
+
 </body>
- </html>
-  
+   </html>
+ 
