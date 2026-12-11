@@ -4,12 +4,12 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
-<title>MINI CINEMA</title>
+<title>MINI CINEMA 4.4</title>
 
 <style>
 *{box-sizing:border-box}
 html,body{
- margin:0;padding:0;width:100%;height:100%;
+ margin:0;padding:0;width:100%;min-height:100%;
  background:#080b12;color:#fff;
  font-family:Arial,sans-serif;
  font-size:9px;
@@ -130,25 +130,65 @@ nav button{
  padding:3px;
 }
 #pages button{font-size:8px}
-#details,#sourcePage{
+
+/* COMPACT MOVIE DETAILS */
+#details{
  display:none;
- padding:5px;
+ width:100%;
+ max-width:128px;
+ height:143px;
+ padding:4px;
+ margin:0 auto;
+ overflow:hidden;
+ background:#080b12;
+}
+#detailPoster{
+ width:48px;
+ height:55px;
+ margin:2px auto;
+ background:#202e42;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ color:#00e5a0;
+ font-size:18px;
+ overflow:hidden;
+}
+#detailPoster img{
+ width:100%;
+ height:100%;
+ object-fit:contain;
 }
 #details h3{
  color:#00e5a0;
- font-size:11px;
- margin:3px 0 7px;
+ font-size:9px;
+ line-height:11px;
+ height:22px;
+ overflow:hidden;
+ overflow-wrap:anywhere;
+ margin:2px 0 4px;
 }
 #details p{
- font-size:8px;
- line-height:12px;
+ font-size:7px;
+ line-height:10px;
  color:#c4cfdd;
+ margin:3px 0;
+ white-space:pre-line;
 }
-.action{
+#details .action{
  display:block;
  width:100%;
- margin:5px 0;
- padding:6px 2px;
+ height:22px;
+ margin:4px 0;
+ padding:2px;
+ font-size:8px;
+ border-radius:3px;
+}
+
+/* SOURCE SCREEN */
+#sourcePage{
+ display:none;
+ padding:5px;
 }
 #sourcePage input{
  width:100%;
@@ -162,6 +202,13 @@ nav button{
  font-size:8px;
  line-height:12px;
  color:#aab8ca;
+ overflow-wrap:anywhere;
+}
+.action{
+ display:block;
+ width:100%;
+ margin:5px 0;
+ padding:6px 2px;
 }
 footer{
  padding:3px;
@@ -205,7 +252,9 @@ footer{
  </div>
 </div>
 
+<!-- UPDATED DETAILS SCREEN -->
 <div id="details">
+ <div id="detailPoster">▶</div>
  <h3 id="detailTitle">Movie</h3>
  <p id="detailInfo"></p>
  <button class="action" onclick="openSelected()">▶ OPEN MOVIE</button>
@@ -231,6 +280,7 @@ var category="ALL";
 var page=0;
 var selected=0;
 var currentMovie=null;
+var currentFiltered=[];
 
 var provider={
  title:"ZEE5 FREE MOVIES",
@@ -242,6 +292,13 @@ var provider={
 
 function setStatus(t){
  document.getElementById("status").innerText=t;
+}
+
+function setCategory(c){
+ category=c;
+ page=0;
+ selected=0;
+ render();
 }
 
 function addProvider(){
@@ -259,6 +316,7 @@ function addProvider(){
 function render(){
  var box=document.getElementById("movies");
  var q=document.getElementById("search").value.toLowerCase();
+
  var filtered=movies.filter(function(m){
   var lang=(m.language||"").toUpperCase();
   var matchCat=category==="ALL" ||
@@ -267,8 +325,11 @@ function render(){
   return matchCat && (m.title||"").toLowerCase().indexOf(q)>=0;
  });
 
+ currentFiltered=filtered;
+
  var perPage=4;
  var total=Math.max(1,Math.ceil(filtered.length/perPage));
+
  if(page>=total)page=total-1;
  if(page<0)page=0;
 
@@ -285,8 +346,10 @@ function render(){
   var card=document.createElement("div");
   card.className="movie"+(index===selected?" selected":"");
   card.onclick=function(){showDetails(index,filtered)};
+
   var poster=document.createElement("div");
   poster.className="poster";
+
   if(m.poster){
    var img=document.createElement("img");
    img.src=m.poster;
@@ -295,9 +358,11 @@ function render(){
   }else{
    poster.textContent="▶";
   }
+
   var name=document.createElement("div");
   name.className="movieName";
   name.textContent=m.title||"Untitled";
+
   card.appendChild(poster);
   card.appendChild(name);
   box.appendChild(card);
@@ -310,34 +375,58 @@ function render(){
 
 function changePage(n){
  page+=n;
+ selected=page*4;
  render();
 }
 
 function showDetails(index,list){
- currentMovie=list[index-page*4];
+ currentMovie=list[index];
  if(!currentMovie)return;
+
  selected=index;
+
  document.getElementById("home").style.display="none";
  document.getElementById("menu").style.display="none";
+ document.getElementById("sourcePage").style.display="none";
  document.getElementById("details").style.display="block";
- document.getElementById("detailTitle").innerText=currentMovie.title;
+
+ document.getElementById("detailTitle").innerText=
+  currentMovie.title||"Movie";
+
  document.getElementById("detailInfo").innerText=
   "Language: "+(currentMovie.language||"Unknown")+
   "\nYear: "+(currentMovie.year||"Not listed");
+
+ var poster=document.getElementById("detailPoster");
+ poster.innerHTML="▶";
+
+ if(currentMovie.poster){
+  var img=document.createElement("img");
+  img.src=currentMovie.poster;
+  img.onerror=function(){poster.innerHTML="▶"};
+  poster.appendChild(img);
+ }
+
+ window.scrollTo(0,0);
  setStatus("MOVIE INFO");
 }
 
 function openSelected(){
- if(!currentMovie || !currentMovie.url)return;
+ if(!currentMovie || !currentMovie.url){
+  setStatus("NO MOVIE LINK");
+  return;
+ }
  openExternal(currentMovie.url);
 }
 
 function openExternal(url){
  if(!url || !/^https:\/\//i.test(url)){
-  setStatus("INVALID LINK");return;
+  setStatus("INVALID LINK");
+  return;
  }
  if(/youtube\.com|youtu\.be/i.test(url)){
-  setStatus("YOUTUBE NOT ALLOWED");return;
+  setStatus("YOUTUBE NOT ALLOWED");
+  return;
  }
  window.location.href=url;
 }
@@ -365,39 +454,70 @@ function openProvider(){
 
 function loadJSON(){
  var url=document.getElementById("jsonUrl").value.trim();
+
  if(!url || !/^https:\/\//i.test(url)){
-  alert("Enter a valid HTTPS JSON URL");return;
+  alert("Enter a valid HTTPS JSON URL");
+  return;
  }
+
  fetch(url).then(function(r){
   if(!r.ok)throw new Error("Network error");
   return r.json();
  }).then(function(data){
   if(!Array.isArray(data))throw new Error("JSON must be an array");
+
   var clean=data.filter(function(m){
    return m && m.title && m.url &&
     /^https:\/\//i.test(m.url) &&
     !/youtube\.com|youtu\.be/i.test(m.url);
   });
+
   movies=clean;
   category="ALL";
   page=0;
+  selected=0;
   goHome();
   setStatus(clean.length+" LOADED");
+
  }).catch(function(e){
   alert("Could not load JSON. Check internet or CORS.");
  });
 }
 
-/* Keypad controls */
+/* KEYPAD CONTROLS */
 document.addEventListener("keydown",function(e){
  var tag=(document.activeElement.tagName||"").toLowerCase();
  if(tag==="input" || tag==="textarea")return;
 
  var key=e.key;
- if(key==="2"){page=0;render();}
- if(key==="8"){changePage(1);}
- if(key==="4"){changePage(-1);}
- if(key==="6"){changePage(1);}
+
+ if(key==="2"){
+  if(document.getElementById("details").style.display==="block"){
+   goHome();
+  }else{
+   page=0;
+   render();
+  }
+ }
+
+ if(key==="8"){
+  if(document.getElementById("details").style.display!=="block"){
+   changePage(1);
+  }
+ }
+
+ if(key==="4"){
+  if(document.getElementById("details").style.display!=="block"){
+   changePage(-1);
+  }
+ }
+
+ if(key==="6"){
+  if(document.getElementById("details").style.display!=="block"){
+   changePage(1);
+  }
+ }
+
  if(key==="5" || key==="Enter"){
   if(document.getElementById("details").style.display==="block"){
    openSelected();
@@ -406,14 +526,18 @@ document.addEventListener("keydown",function(e){
    if(cards.length)cards[0].click();
   }
  }
+
  if(key==="Escape" || key==="Backspace"){
   goHome();
  }
- if(key==="0"){location.reload();}
+
+ if(key==="0"){
+  location.reload();
+ }
 });
 
 addProvider();
 </script>
 </body>
  </html>
- 
+  
