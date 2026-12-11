@@ -3,437 +3,417 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>MINI CINEMA 4.0</title>
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>MINI CINEMA</title>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;background:#090909;color:#fff;font-family:Arial,sans-serif;font-size:13px}
-header{background:#111;padding:13px;border-bottom:2px solid #e50914;position:sticky;top:0;z-index:5}
-.logo{font-size:25px;font-weight:bold;color:#e50914}
-.logo span{color:white}
-#status{font-size:10px;color:#aaa;margin-top:5px}
-nav,.filters{display:flex;overflow-x:auto;gap:6px;background:#151515;padding:9px}
-button{background:#282828;color:white;border:1px solid #444;padding:10px;border-radius:4px;font-size:11px;font-weight:bold}
-button:focus,input:focus,.movie:focus{outline:2px solid #e50914}
-.active,.red{background:#e50914;border-color:#e50914}
-.hero{margin:10px;background:linear-gradient(120deg,#5c1018,#161616);padding:17px;border-radius:6px}
-.hero h2{font-size:22px;margin:0 0 8px}
-.hero p{color:#ccc;font-size:11px}
-.search{padding:10px}
-input{width:100%;padding:12px;background:#181818;border:1px solid #444;color:white;border-radius:4px;font-size:13px}
-h3{margin:12px 10px;font-size:15px}
-#movies{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;padding:10px}
-.movie{background:#181818;border:1px solid #333;border-radius:5px;overflow:hidden;min-width:0}
-.movie.selected{border:2px solid #e50914}
-.poster{height:110px;background:linear-gradient(145deg,#65121b,#171717);display:flex;align-items:center;justify-content:center;color:white;font-size:32px;font-weight:bold;text-align:center}
-.poster img{width:100%;height:110px;object-fit:cover}
-.name{padding:6px 5px;height:44px;font-size:11px;line-height:16px;overflow:hidden}
-.meta{font-size:9px;color:#aaa;padding:0 5px 7px;height:25px;overflow:hidden}
-#pages{display:flex;justify-content:center;gap:12px;align-items:center;padding:12px}
-.panel{margin:10px;background:#151515;padding:12px;border-radius:5px}
-.panel input{margin:7px 0}
-#msg{padding:10px;color:#aaa;font-size:11px;line-height:17px}
-#details{display:none;position:fixed;inset:0;background:#080808;z-index:20;padding:15px;overflow:auto}
-.detailPoster{height:180px;background:linear-gradient(140deg,#70131d,#151515);display:flex;align-items:center;justify-content:center;font-size:55px;font-weight:bold;border-radius:6px}
-.detailTitle{font-size:21px;margin:15px 0 5px}
-.detailInfo{color:#aaa;font-size:11px;line-height:20px}
-.detailButtons{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
-.detailButtons button{padding:13px}
-.note{background:#191919;border-left:3px solid #e50914;padding:10px;margin-top:15px;color:#ccc;font-size:11px;line-height:18px}
-footer{text-align:center;color:#666;padding:18px;font-size:10px}
-@media(min-width:500px){
-#movies{grid-template-columns:repeat(5,minmax(0,1fr))}
-.poster,.poster img{height:145px}
+html,body{
+ margin:0;padding:0;width:100%;height:100%;
+ background:#080b12;color:#fff;
+ font-family:Arial,sans-serif;
+ font-size:9px;
+ overflow-x:hidden;
 }
+body{max-width:100vw}
+button,input{
+ font-family:Arial,sans-serif;
+ font-size:9px;
+}
+button{
+ background:#182438;color:#fff;
+ border:1px solid #34445c;
+ border-radius:3px;
+ padding:4px 5px;
+}
+button:focus,.selected{
+ outline:1px solid #00e5a0;
+ background:#174b43!important;
+}
+header{
+ height:17px;
+ padding:2px 4px;
+ background:#111a29;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ border-bottom:1px solid #26354b;
+}
+.logo{font-size:11px;font-weight:bold;color:#00e5a0}
+#status{font-size:7px;color:#aab8ca}
+nav{
+ height:19px;
+ display:flex;
+ gap:3px;
+ padding:2px 3px;
+ overflow:hidden;
+ background:#101725;
+}
+nav button{
+ flex:1;min-width:0;
+ padding:2px 1px;
+ font-size:7px;
+ white-space:nowrap;
+}
+.searchbar{
+ height:23px;
+ display:flex;
+ gap:3px;
+ padding:3px;
+}
+.searchbar input{
+ min-width:0;flex:1;
+ background:#172234;color:white;
+ border:1px solid #34445c;
+ border-radius:3px;
+ padding:3px;
+ outline:none;
+}
+#message{
+ height:13px;
+ padding:2px 4px;
+ color:#9aabc1;
+ font-size:7px;
+ white-space:nowrap;
+ overflow:hidden;
+}
+#heading{
+ height:15px;
+ padding:2px 4px;
+ color:#00e5a0;
+ font-weight:bold;
+ border-bottom:1px solid #26354b;
+}
+#movies{
+ padding:4px 3px;
+ display:grid;
+ grid-template-columns:repeat(2,minmax(0,1fr));
+ gap:4px;
+}
+.movie{
+ min-width:0;
+ height:83px;
+ background:#121d2d;
+ border:1px solid #293950;
+ border-radius:3px;
+ padding:3px;
+ text-align:center;
+ overflow:hidden;
+}
+.poster{
+ width:100%;
+ height:48px;
+ background:#202e42;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ color:#00e5a0;
+ font-size:17px;
+ font-weight:bold;
+ overflow:hidden;
+}
+.poster img{
+ width:100%;height:100%;
+ object-fit:cover;
+}
+.movieName{
+ height:20px;
+ overflow:hidden;
+ font-size:8px;
+ line-height:10px;
+ padding-top:2px;
+}
+#pages{
+ display:flex;
+ justify-content:center;
+ gap:5px;
+ padding:3px;
+}
+#pages button{font-size:8px}
+#details,#sourcePage{
+ display:none;
+ padding:5px;
+}
+#details h3{
+ color:#00e5a0;
+ font-size:11px;
+ margin:3px 0 7px;
+}
+#details p{
+ font-size:8px;
+ line-height:12px;
+ color:#c4cfdd;
+}
+.action{
+ display:block;
+ width:100%;
+ margin:5px 0;
+ padding:6px 2px;
+}
+#sourcePage input{
+ width:100%;
+ padding:5px;
+ margin:4px 0;
+ background:#172234;
+ border:1px solid #34445c;
+ color:white;
+}
+#sourcePage p{
+ font-size:8px;
+ line-height:12px;
+ color:#aab8ca;
+}
+footer{
+ padding:3px;
+ text-align:center;
+ font-size:7px;
+ color:#73849b;
+ border-top:1px solid #26354b;
+}
+.hidden{display:none!important}
 </style>
 </head>
+
 <body>
 
 <header>
- <div class="logo">MINI <span>CINEMA</span></div>
- <div id="status">HINDI MOVIE LIBRARY</div>
+ <span class="logo">▶ MINI CINEMA</span>
+ <span id="status">READY</span>
 </header>
 
-<nav>
- <button class="active" onclick="setCategory('ALL',this)">HOME</button>
- <button onclick="setCategory('HINDI',this)">HINDI</button>
- <button onclick="setCategory('DUBBED',this)">DUBBED</button>
- <button onclick="setCategory('OTHER',this)">OTHER</button>
- <button onclick="showFree5()">FREE MOVIES</button>
- <button onclick="reloadSources()">RELOAD</button>
+<nav id="menu">
+ <button onclick="setCategory('ALL')">ALL</button>
+ <button onclick="setCategory('HINDI')">HINDI</button>
+ <button onclick="setCategory('DUBBED')">DUBBED</button>
+ <button onclick="showSources()">SOURCE</button>
 </nav>
 
-<div class="hero">
- <h2>YOUR CINEMA. YOUR WORLD.</h2>
- <p>Hindi Movies • Dubbed Movies • Free Cinema</p>
- <button class="red" onclick="showFree5()">WATCH FREE MOVIES</button>
-</div>
+<div id="home">
+ <div class="searchbar">
+  <input id="search" type="text" placeholder="Search movie..." oninput="render()">
+  <button onclick="render()">GO</button>
+ </div>
 
-<div class="search">
- <input id="search" placeholder="Search your movie..." type="text">
-</div>
+ <div id="message">Select a movie</div>
+ <div id="heading">MOVIE LIBRARY</div>
+ <div id="movies"></div>
 
-<div class="filters">
- <button onclick="setGenre('ALL')">ALL</button>
- <button onclick="setGenre('ACTION')">ACTION</button>
- <button onclick="setGenre('COMEDY')">COMEDY</button>
- <button onclick="setGenre('THRILLER')">THRILLER</button>
- <button onclick="setGenre('DRAMA')">DRAMA</button>
- <button onclick="setGenre('ROMANCE')">ROMANCE</button>
-</div>
-
-<h3 id="heading">HINDI MOVIES</h3>
-<div id="movies"></div>
-
-<div id="pages">
- <button onclick="changePage(-1)">PREVIOUS</button>
- <span id="pageText">1</span>
- <button onclick="changePage(1)">NEXT</button>
-</div>
-
-<div class="panel">
- <b>ADD GITHUB JSON CATALOG</b>
- <p style="color:#aaa;font-size:11px">
- Paste your authorized raw GitHub JSON catalog URL.
- </p>
- <input id="custom" placeholder="https://raw.githubusercontent.com/...">
- <button class="red" onclick="addCustom()">LOAD CATALOG</button>
-</div>
-
-<div id="msg">
- Official movie pages are used. Availability may change.
+ <div id="pages">
+  <button onclick="changePage(-1)">PREV</button>
+  <span id="pageNo">1</span>
+  <button onclick="changePage(1)">NEXT</button>
+ </div>
 </div>
 
 <div id="details">
- <div class="logo">MINI <span>CINEMA</span></div>
- <div class="detailPoster" id="detailPoster">M</div>
- <div class="detailTitle" id="detailTitle">MOVIE</div>
- <div class="detailInfo" id="detailInfo"></div>
-
- <div class="detailButtons">
-  <button class="red" onclick="openMovie()">OPEN OFFICIAL MOVIE PAGE</button>
-  <button onclick="closeDetails()">BACK</button>
- </div>
-
- <div class="note" id="detailNote">
-  This movie opens on its official streaming platform.
-  Free availability depends on the platform.
- </div>
+ <h3 id="detailTitle">Movie</h3>
+ <p id="detailInfo"></p>
+ <button class="action" onclick="openSelected()">▶ OPEN MOVIE</button>
+ <button class="action" onclick="goHome()">BACK</button>
 </div>
 
-<footer>MINI CINEMA 4.0 | HINDI MOVIE EDITION</footer>
+<div id="sourcePage">
+ <div style="color:#00e5a0;font-weight:bold">ADD MOVIE LIBRARY</div>
+ <p>Paste a public JSON URL containing official movie page links.</p>
+ <input id="jsonUrl" placeholder="https://example.com/movies.json">
+ <button class="action" onclick="loadJSON()">LOAD JSON</button>
+ <p>JSON format example:</p>
+ <p>[{"title":"Movie Name","language":"HINDI","url":"https://official-site.com/movie","poster":"https://site.com/poster.jpg"}]</p>
+ <button class="action" onclick="goHome()">BACK</button>
+ <button class="action" onclick="openProvider()">OPEN FREE MOVIES CATALOG</button>
+</div>
+
+<footer>2/8 MOVE | 5 SELECT | BACK</footer>
 
 <script>
-(function(){
-
-var FREE5="https://www.zee5.com/free5/movies";
-
-var movies=[
- {title:"Bhaiyya Ji",language:"HINDI",genre:"ACTION",year:"2024",duration:"2h 8m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Silence 2: The Night Owl Bar Shootout",language:"HINDI",genre:"THRILLER",year:"2024",duration:"2h 22m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Rautu Ka Raaz",language:"HINDI",genre:"THRILLER",year:"2024",duration:"1h 56m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Mrs Undercover",language:"HINDI",genre:"COMEDY",year:"2023",duration:"1h 47m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"India Lockdown",language:"HINDI",genre:"DRAMA",year:"2022",duration:"1h 53m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Simmba",language:"HINDI",genre:"ACTION",year:"2018",duration:"2h 31m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Mulk",language:"HINDI",genre:"DRAMA",year:"2018",duration:"2h 15m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Kya Meri Sonam Gupta Bewafa Hai?",language:"HINDI",genre:"COMEDY",year:"2021",duration:"2h 15m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Nail Polish",language:"HINDI",genre:"THRILLER",year:"2021",duration:"2h 3m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Delhi 2021",language:"HINDI",genre:"DRAMA",year:"2024",duration:"1h 57m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Blind Game",language:"HINDI",genre:"THRILLER",year:"2026",duration:"1h 54m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Sumo Didi",language:"HINDI",genre:"DRAMA",year:"2026",duration:"1h 54m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Ghamasaan",language:"HINDI",genre:"ACTION",year:"2026",duration:"2h 22m",provider:"ZEE5 FREE5",url:FREE5},
- {title:"Last Man In Tower",language:"HINDI",genre:"DRAMA",year:"2026",duration:"1h 32m",provider:"ZEE5 FREE5",url:FREE5}
-];
-
-var filtered=[];
+var movies=[];
 var category="ALL";
-var genre="ALL";
 var page=0;
-var pageSize=24;
 var selected=0;
-var current=null;
+var currentMovie=null;
 
-function el(id){
- return document.getElementById(id);
+var provider={
+ title:"ZEE5 FREE MOVIES",
+ language:"HINDI",
+ year:"Official catalog",
+ url:"https://www.zee5.com/free5/movies",
+ poster:""
+};
+
+function setStatus(t){
+ document.getElementById("status").innerText=t;
 }
 
-function safe(t){
- return String(t||"").replace(/[&<>"']/g,function(c){
- return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c];
- });
-}
-
-function addMovie(m){
- if(!m||!m.title||!m.url)return;
- if(!/^https?:\/\//i.test(m.url))return;
-
- for(var i=0;i<movies.length;i++){
-  if(movies[i].url===m.url&&movies[i].title.toLowerCase()===m.title.toLowerCase())return;
- }
-
- movies.push(m);
+function addProvider(){
+ movies=[{
+  title:"Browse Hindi Movies on ZEE5",
+  language:"HINDI",
+  year:"Official free catalog",
+  url:provider.url,
+  poster:"",
+  provider:true
+ }];
+ render();
 }
 
 function render(){
- var q=el("search").value.toLowerCase();
- filtered=[];
+ var box=document.getElementById("movies");
+ var q=document.getElementById("search").value.toLowerCase();
+ var filtered=movies.filter(function(m){
+  var lang=(m.language||"").toUpperCase();
+  var matchCat=category==="ALL" ||
+   (category==="HINDI" && lang==="HINDI") ||
+   (category==="DUBBED" && lang==="DUBBED");
+  return matchCat && (m.title||"").toLowerCase().indexOf(q)>=0;
+ });
 
- for(var i=0;i<movies.length;i++){
-  var m=movies[i];
-  var lang=(m.language||"OTHER").toUpperCase();
-  var g=(m.genre||"").toUpperCase();
-
-  var mc=category==="ALL"||
-         (category==="HINDI"&&lang==="HINDI")||
-         (category==="DUBBED"&&lang==="DUBBED")||
-         (category==="OTHER"&&lang!=="HINDI"&&lang!=="DUBBED");
-
-  var mg=genre==="ALL"||g.indexOf(genre)>=0;
-  var ms=m.title.toLowerCase().indexOf(q)>=0;
-
-  if(mc&&mg&&ms)filtered.push(m);
- }
-
- var total=Math.max(1,Math.ceil(filtered.length/pageSize));
+ var perPage=4;
+ var total=Math.max(1,Math.ceil(filtered.length/perPage));
  if(page>=total)page=total-1;
  if(page<0)page=0;
- selected=Math.min(selected,Math.max(0,filtered.length-1));
 
- var box=el("movies");
  box.innerHTML="";
+ var start=page*perPage;
+ var list=filtered.slice(start,start+perPage);
 
- var start=page*pageSize;
- var end=Math.min(start+pageSize,filtered.length);
-
- for(var j=start;j<end;j++){
-  (function(index){
-   var m=filtered[index];
-   var card=document.createElement("div");
-   card.className="movie"+(index===selected?" selected":"");
-   card.setAttribute("tabindex","0");
-
-   var poster=document.createElement("div");
-   poster.className="poster";
-
-   if(m.poster){
-    var img=document.createElement("img");
-    img.src=m.poster;
-    img.onerror=function(){this.style.display="none"};
-    poster.appendChild(img);
-   }else{
-    poster.innerHTML=safe(m.title.substring(0,1).toUpperCase());
-   }
-
-   var name=document.createElement("div");
-   name.className="name";
-   name.innerHTML=safe(m.title);
-
-   var meta=document.createElement("div");
-   meta.className="meta";
-   meta.innerHTML=safe((m.language||"MOVIE")+" • "+(m.year||""));
-
-   card.appendChild(poster);
-   card.appendChild(name);
-   card.appendChild(meta);
-
-   card.onclick=function(){
-    selected=index;
-    render();
-    showDetails(m);
-   };
-
-   box.appendChild(card);
-  })(j);
+ if(!list.length){
+  box.innerHTML="<div style='padding:8px;color:#aab8ca'>No movies found.</div>";
  }
 
- el("pageText").innerHTML=(page+1)+" / "+total+" ("+filtered.length+")";
- el("heading").innerHTML=category==="ALL"?"ALL MOVIES":category+" MOVIES";
- el("status").innerHTML=movies.length+" MOVIES IN CATALOG";
+ list.forEach(function(m,i){
+  var index=start+i;
+  var card=document.createElement("div");
+  card.className="movie"+(index===selected?" selected":"");
+  card.onclick=function(){showDetails(index,filtered)};
+  var poster=document.createElement("div");
+  poster.className="poster";
+  if(m.poster){
+   var img=document.createElement("img");
+   img.src=m.poster;
+   img.onerror=function(){poster.innerHTML="▶"};
+   poster.appendChild(img);
+  }else{
+   poster.textContent="▶";
+  }
+  var name=document.createElement("div");
+  name.className="movieName";
+  name.textContent=m.title||"Untitled";
+  card.appendChild(poster);
+  card.appendChild(name);
+  box.appendChild(card);
+ });
 
- if(filtered.length===0){
-  box.innerHTML="<div style='padding:20px;color:#aaa'>No matching movies.</div>";
- }
+ document.getElementById("pageNo").innerText=(page+1)+"/"+total;
+ document.getElementById("message").innerText=
+  filtered.length+" MOVIES LOADED";
 }
 
-function showDetails(m){
- current=m;
- el("details").style.display="block";
- el("detailTitle").innerHTML=safe(m.title);
- el("detailPoster").innerHTML=m.poster?
-  "<img src='"+safe(m.poster)+"' style='width:100%;height:180px;object-fit:cover'>":
-  safe(m.title.substring(0,1).toUpperCase());
-
- el("detailInfo").innerHTML=
-  "LANGUAGE: "+safe(m.language||"Hindi")+"<br>"+
-  "GENRE: "+safe(m.genre||"Movie")+"<br>"+
-  "YEAR: "+safe(m.year||"")+
-  "<br>DURATION: "+safe(m.duration||"")+
-  "<br>PLATFORM: "+safe(m.provider||"Official platform");
-
- el("detailNote").innerHTML=
-  "Press OPEN OFFICIAL MOVIE PAGE. The platform will show the movie listing. "+
-  "Select the title there. Free availability and playback depend on the platform.";
-}
-
-window.openMovie=function(){
- if(!current||!current.url)return;
- window.location.href=current.url;
-};
-
-window.closeDetails=function(){
- el("details").style.display="none";
-};
-
-window.showFree5=function(){
- window.location.href=FREE5;
-};
-
-window.setCategory=function(c,btn){
- category=c;
- page=0;
- selected=0;
-
- if(btn){
-  var all=document.querySelectorAll("nav button");
-  for(var i=0;i<all.length;i++)all[i].className="";
-  btn.className="active";
- }
- render();
-};
-
-window.setGenre=function(g){
- genre=g;
- page=0;
- selected=0;
- render();
-};
-
-window.changePage=function(n){
+function changePage(n){
  page+=n;
  render();
-};
+}
 
-window.reloadSources=function(){
- el("msg").innerHTML=
- "Hindi catalog ready. "+movies.length+
- " entries loaded. Use FREE MOVIES to browse the official ZEE5 collection.";
- render();
-};
+function showDetails(index,list){
+ currentMovie=list[index-page*4];
+ if(!currentMovie)return;
+ selected=index;
+ document.getElementById("home").style.display="none";
+ document.getElementById("menu").style.display="none";
+ document.getElementById("details").style.display="block";
+ document.getElementById("detailTitle").innerText=currentMovie.title;
+ document.getElementById("detailInfo").innerText=
+  "Language: "+(currentMovie.language||"Unknown")+
+  "\nYear: "+(currentMovie.year||"Not listed");
+ setStatus("MOVIE INFO");
+}
 
-function parseJSON(data){
- var arr;
+function openSelected(){
+ if(!currentMovie || !currentMovie.url)return;
+ openExternal(currentMovie.url);
+}
 
- try{arr=JSON.parse(data)}catch(e){return 0}
-
- if(!Array.isArray(arr)){
-  arr=arr.movies||arr.results||arr.data||arr.items||[];
+function openExternal(url){
+ if(!url || !/^https:\/\//i.test(url)){
+  setStatus("INVALID LINK");return;
  }
+ if(/youtube\.com|youtu\.be/i.test(url)){
+  setStatus("YOUTUBE NOT ALLOWED");return;
+ }
+ window.location.href=url;
+}
 
- if(!Array.isArray(arr))return 0;
+function goHome(){
+ document.getElementById("home").style.display="block";
+ document.getElementById("menu").style.display="flex";
+ document.getElementById("details").style.display="none";
+ document.getElementById("sourcePage").style.display="none";
+ setStatus("READY");
+ render();
+}
 
- var before=movies.length;
+function showSources(){
+ document.getElementById("home").style.display="none";
+ document.getElementById("menu").style.display="none";
+ document.getElementById("details").style.display="none";
+ document.getElementById("sourcePage").style.display="block";
+ setStatus("SOURCE");
+}
 
- for(var i=0;i<arr.length;i++){
-  var m=arr[i];
+function openProvider(){
+ openExternal(provider.url);
+}
 
-  addMovie({
-   title:m.title||m.name||m.movie_name,
-   url:m.watch_url||m.external_url||m.page_url||m.url||m.link,
-   poster:m.poster||m.poster_url||m.image||m.logo||"",
-   language:m.language||m.lang||"OTHER",
-   genre:m.genre||m.category||"",
-   year:m.year||m.release_year||"",
-   duration:m.duration||"",
-   provider:m.provider||m.platform||"External catalog"
+function loadJSON(){
+ var url=document.getElementById("jsonUrl").value.trim();
+ if(!url || !/^https:\/\//i.test(url)){
+  alert("Enter a valid HTTPS JSON URL");return;
+ }
+ fetch(url).then(function(r){
+  if(!r.ok)throw new Error("Network error");
+  return r.json();
+ }).then(function(data){
+  if(!Array.isArray(data))throw new Error("JSON must be an array");
+  var clean=data.filter(function(m){
+   return m && m.title && m.url &&
+    /^https:\/\//i.test(m.url) &&
+    !/youtube\.com|youtu\.be/i.test(m.url);
   });
- }
-
- return movies.length-before;
+  movies=clean;
+  category="ALL";
+  page=0;
+  goHome();
+  setStatus(clean.length+" LOADED");
+ }).catch(function(e){
+  alert("Could not load JSON. Check internet or CORS.");
+ });
 }
 
-window.addCustom=function(){
- var url=el("custom").value.trim();
-
- if(url.indexOf("https://raw.githubusercontent.com/")!==0){
-  el("msg").innerHTML="Please enter a raw.githubusercontent.com JSON URL.";
-  return;
- }
-
- el("msg").innerHTML="Loading GitHub JSON catalog...";
-
- var x=new XMLHttpRequest();
- x.open("GET",url,true);
- x.timeout=20000;
-
- x.onload=function(){
-  if(x.status>=200&&x.status<300){
-   var count=parseJSON(x.responseText);
-   el("msg").innerHTML=count+" new movies added from GitHub.";
-   render();
-  }else{
-   el("msg").innerHTML="GitHub catalog could not be loaded.";
-  }
- };
-
- x.onerror=function(){
-  el("msg").innerHTML="Network or CORS error. Catalog unavailable.";
- };
-
- x.ontimeout=function(){
-  el("msg").innerHTML="Loading timed out.";
- };
-
- x.send();
-};
-
-function move(n){
- if(!filtered.length)return;
-
- selected+=n;
- if(selected<0)selected=0;
- if(selected>=filtered.length)selected=filtered.length-1;
-
- page=Math.floor(selected/pageSize);
- render();
-}
-
-document.getElementById("search").oninput=function(){
- page=0;
- selected=0;
- render();
-};
-
+/* Keypad controls */
 document.addEventListener("keydown",function(e){
- var k=e.keyCode||e.which;
+ var tag=(document.activeElement.tagName||"").toLowerCase();
+ if(tag==="input" || tag==="textarea")return;
 
- if(el("details").style.display==="block"){
-  if(k===27||k===8){
-   closeDetails();
-   e.preventDefault();
+ var key=e.key;
+ if(key==="2"){page=0;render();}
+ if(key==="8"){changePage(1);}
+ if(key==="4"){changePage(-1);}
+ if(key==="6"){changePage(1);}
+ if(key==="5" || key==="Enter"){
+  if(document.getElementById("details").style.display==="block"){
+   openSelected();
+  }else{
+   var cards=document.querySelectorAll(".movie");
+   if(cards.length)cards[0].click();
   }
-  return;
  }
-
- if(k===50||k===38)move(-3);
- else if(k===56||k===40)move(3);
- else if(k===52||k===37)move(-1);
- else if(k===54||k===39)move(1);
- else if(k===53||k===13){
-  if(filtered[selected])showDetails(filtered[selected]);
+ if(key==="Escape" || key==="Backspace"){
+  goHome();
  }
- else if(k===48)reloadSources();
- else return;
-
- e.preventDefault();
+ if(key==="0"){location.reload();}
 });
 
-render();
-
-el("msg").innerHTML=
-"Official ZEE5 FREE5 catalog. Select a movie and press OK. "+
-"Availability may change.";
-
-})();
+addProvider();
 </script>
 </body>
-</html>
+ </html>
+ 
