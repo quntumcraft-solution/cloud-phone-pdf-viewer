@@ -3,289 +3,35 @@
 <html>
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>RUTIK SPOTIFY</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>YouTube Music</title>
+<meta http-equiv="refresh" content="1;url=https://music.youtube.com/">
 <style>
-*{box-sizing:border-box}
-body{margin:0;background:#080808;color:white;font-family:Arial,sans-serif;font-size:11px}
-header{background:#111;padding:9px 7px;color:#1ed760;font-size:14px;font-weight:bold}
-nav{display:flex;background:#191919}
-button{cursor:pointer;font-family:Arial}
-nav button{flex:1;border:0;background:#191919;color:#aaa;padding:9px 1px;font-size:10px}
-nav button.active{color:#1ed760;border-bottom:2px solid #1ed760}
-main{padding:7px;padding-bottom:35px}
-h3{font-size:12px;color:#1ed760;margin:9px 0}
-p{color:#aaa;line-height:1.5}
-input{display:block;width:100%;background:#202020;color:white;border:1px solid #555;padding:9px 6px;margin:6px 0;border-radius:4px;font-size:11px}
-.action{background:#1ed760;color:#000;border:0;border-radius:18px;padding:9px 12px;font-size:11px;font-weight:bold;margin:5px 2px}
-.secondary{background:#292929;color:white;border:1px solid #555;border-radius:18px;padding:8px 12px;font-size:11px;margin:5px 2px}
-.song{background:#191919;border:1px solid #333;border-radius:5px;padding:9px 6px;margin:5px 0;color:white;cursor:pointer}
-.song small{display:block;color:#aaa;margin-top:4px}
-.song.sel{border:2px solid #1ed760;background:#183323}
-:focus{outline:2px solid #1ed760!important;outline-offset:2px}
-.hide{display:none!important}
-#player{height:85px;background:#000;border:1px solid #333;margin:7px 0}
-#player iframe{width:100%;height:100%;border:0}
-#status{color:#1ed760;min-height:18px;margin:6px 0}
-footer{position:fixed;bottom:0;left:0;right:0;background:#151515;border-top:1px solid #333;text-align:center;padding:7px 2px;color:#aaa;font-size:9px}
+body{
+ background:#111;
+ color:white;
+ font-family:Arial;
+ text-align:center;
+ padding:35px 10px;
+}
+button{
+ background:#ff0033;
+ color:white;
+ border:0;
+ padding:13px 22px;
+ border-radius:25px;
+ font-size:16px;
+}
 </style>
 </head>
 <body>
-
-<header>● RUTIK SPOTIFY</header>
-
-<nav>
-<button class="active" data-page="home">HOME</button>
-<button data-page="search">SEARCH</button>
-<button data-page="library">SAVED</button>
-</nav>
-
-<main>
-<section id="home">
-<h3>YOUR MUSIC</h3>
-<div id="player">
-<div style="text-align:center;padding:30px 2px;color:#777">Select a song</div>
-</div>
-<div id="status">Welcome to RUTIK SPOTIFY</div>
-<button class="action" id="playBtn">▶ PLAY</button>
-<button class="secondary" id="saveBtn">♥ SAVE</button>
-<h3>PLAYLIST</h3>
-<div id="songs"></div>
-</section>
-
-<section id="search" class="hide">
-<h3>SEARCH YOUTUBE MUSIC</h3>
-<input id="query" placeholder="Enter song name">
-<button class="action" id="searchBtn">SEARCH MUSIC</button>
-<p>Search on YouTube Music. Copy the YouTube video link and paste it below.</p>
-<h3>ADD SONG</h3>
-<input id="url" placeholder="Paste YouTube video URL">
-<input id="songname" placeholder="Song name">
-<button class="action" id="addBtn">ADD AND PLAY</button>
-</section>
-
-<section id="library" class="hide">
-<h3>FAVOURITE SONGS</h3>
-<div id="saved"></div>
-<button class="secondary" id="clearBtn">CLEAR SAVED</button>
-</section>
-</main>
-
-<footer>2 / 8 UP-DOWN | 4 / 6 LEFT-RIGHT | 5 OK | 0 HOME | * SAVE</footer>
-
+<h3>YouTube Music</h3>
+<p>Opening YouTube Music...</p>
+<button onclick="location.href='https://music.youtube.com/'">
+OPEN YOUTUBE MUSIC
+</button>
 <script>
-(function(){
-"use strict";
-
-var songs=[];
-var saved=[];
-var current=-1;
-var selected=0;
-var page="home";
-
-function read(k){
- try{return JSON.parse(localStorage.getItem(k)||"[]")}
- catch(e){return []}
-}
-function write(k,v){
- try{localStorage.setItem(k,JSON.stringify(v))}
- catch(e){status("Storage unavailable")}
-}
-function status(t){
- document.getElementById("status").textContent=t;
-}
-songs=read("rutik_songs");
-saved=read("rutik_saved");
-
-function idFromURL(u){
- var m=u.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
- return m?m[1]:"";
-}
-
-function targets(){
- var a=[];
- document.querySelectorAll("nav button").forEach(function(x){a.push(x)});
- var s=document.querySelector("main section:not(.hide)");
- if(s){
-  s.querySelectorAll("button,input,.song").forEach(function(x){a.push(x)});
- }
- return a;
-}
-
-function focusMove(direction){
- var a=targets();
- if(!a.length)return;
- var i=a.indexOf(document.activeElement);
- if(i<0)i=0;
- else i=(i+direction+a.length)%a.length;
- a[i].focus();
-}
-
-function render(){
- var box=document.getElementById("songs");
- box.innerHTML="";
- if(!songs.length){
-  box.textContent="No songs yet. Go to SEARCH to add songs.";
- }else{
-  songs.forEach(function(s,i){
-   var d=document.createElement("div");
-   d.className="song"+(i===selected?" sel":"");
-   d.tabIndex=0;
-   d.textContent=(i===current?"▶ ":"♫ ")+s.name;
-   var small=document.createElement("small");
-   small.textContent="Press OK to play";
-   d.appendChild(small);
-   d.onclick=function(){selected=i;play(i)};
-   d.onkeydown=function(e){
-    if(e.key==="Enter"||e.keyCode===13){e.preventDefault();play(i)}
-   };
-   box.appendChild(d);
-  });
- }
-
- var fav=document.getElementById("saved");
- fav.innerHTML="";
- if(!saved.length)fav.textContent="No saved songs yet.";
- saved.forEach(function(s,i){
-  var d=document.createElement("div");
-  d.className="song";
-  d.tabIndex=0;
-  d.textContent="♥ "+s.name;
-  d.onclick=function(){addSong(s.id,s.name,true)};
-  d.onkeydown=function(e){
-   if(e.key==="Enter"||e.keyCode===13){e.preventDefault();addSong(s.id,s.name,true)}
-  };
-  fav.appendChild(d);
- });
-}
-
-function showPage(p){
- page=p;
- document.querySelectorAll("main section").forEach(function(x){x.classList.add("hide")});
- document.getElementById(p).classList.remove("hide");
- document.querySelectorAll("nav button").forEach(function(x){
-  x.classList.toggle("active",x.dataset.page===p);
- });
- render();
- document.querySelector('nav button[data-page="'+p+'"]').focus();
-}
-
-function play(i){
- if(i<0||i>=songs.length){
-  status("First add a song from SEARCH.");
-  return;
- }
- current=i;
- selected=i;
- var id=songs[i].id;
- document.getElementById("player").innerHTML=
- '<iframe allow="autoplay; encrypted-media; picture-in-picture" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0"></iframe>';
- status("Playing: "+songs[i].name);
- render();
-}
-
-function addSong(id,name,auto){
- if(!id){alert("Invalid YouTube link");return}
- name=(name||"YouTube Song").trim();
- var i=songs.findIndex(function(s){return s.id===id});
- if(i<0){
-  songs.push({id:id,name:name});
-  write("rutik_songs",songs);
-  i=songs.length-1;
- }
- selected=i;
- if(auto)play(i);
- else status("Song added.");
- render();
-}
-
-function addNow(){
- var u=document.getElementById("url").value.trim();
- var n=document.getElementById("songname").value.trim();
- var id=idFromURL(u);
- if(!id){alert("Please paste a valid YouTube video URL.");return}
- addSong(id,n,true);
- document.getElementById("url").value="";
- document.getElementById("songname").value="";
- showPage("home");
-}
-
-function searchNow(){
- var q=document.getElementById("query").value.trim();
- if(!q){alert("Enter song name first.");return}
- window.location.href="https://music.youtube.com/search?q="+encodeURIComponent(q);
-}
-
-function saveNow(){
- if(current<0){status("Play a song first.");return}
- var s=songs[current];
- var i=saved.findIndex(function(x){return x.id===s.id});
- if(i<0){
-  saved.push(s);
-  status("Song saved.");
- }else{
-  saved.splice(i,1);
-  status("Song removed from saved.");
- }
- write("rutik_saved",saved);
- render();
-}
-
-document.querySelectorAll("nav button").forEach(function(b){
- b.addEventListener("click",function(){showPage(b.dataset.page)});
-});
-
-document.getElementById("playBtn").addEventListener("click",function(){
- play(current<0?selected:current);
-});
-document.getElementById("saveBtn").addEventListener("click",saveNow);
-document.getElementById("searchBtn").addEventListener("click",searchNow);
-document.getElementById("addBtn").addEventListener("click",addNow);
-document.getElementById("clearBtn").addEventListener("click",function(){
- saved=[];
- write("rutik_saved",saved);
- render();
-});
-
-function keyHandler(e){
- var k=e.key;
- var c=e.keyCode||e.which;
-
- if(k==="ArrowDown"||k==="ArrowRight"||k==="Down"||k==="Right"||c===40||c===39||c===56||c===54){
-  e.preventDefault();
-  focusMove(1);
-  return;
- }
- if(k==="ArrowUp"||k==="ArrowLeft"||k==="Up"||k==="Left"||c===38||c===37||c===50||c===52){
-  e.preventDefault();
-  focusMove(-1);
-  return;
- }
- if(k==="0"||c===48){
-  e.preventDefault();
-  showPage("home");
-  return;
- }
- if(k==="*"||c===106||c=== starCode()){
-  e.preventDefault();
-  saveNow();
-  return;
- }
- if(k==="Enter"||k===" "||c===13||c===32||c===53){
-  e.preventDefault();
-  var el=document.activeElement;
-  if(el&&typeof el.click==="function"){
-   el.click();
-  }else if(page==="home"){
-   play(current<0?selected:current);
-  }
- }
-}
-function starCode(){return 106}
-document.addEventListener("keydown",keyHandler,true);
-
-render();
-})();
+location.replace("https://music.youtube.com/");
 </script>
 </body>
 </html>
