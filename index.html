@@ -4,543 +4,227 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
-<title>MINI CINEMA 5.0</title>
+<title>RUTIK SPOTIFY</title>
 <style>
 *{box-sizing:border-box}
-html,body{
- margin:0;padding:0;width:100%;min-height:100%;
- background:#080808;color:#fff;font-family:Arial,sans-serif;
- font-size:9px;overflow-x:hidden
-}
-body{max-width:100vw}
-button,input{
- font-family:Arial,sans-serif;font-size:9px
-}
-button{
- background:#252525;color:white;border:1px solid #444;
- border-radius:3px;padding:4px;cursor:pointer
-}
-button:focus,.selected{
- outline:1px solid #e50914;background:#501016!important
-}
-header{
- height:21px;padding:2px 5px;background:#080808;
- display:flex;align-items:center;justify-content:space-between;
- border-bottom:1px solid #292929
-}
-.logo{font-size:14px;font-weight:bold;color:#e50914;letter-spacing:1px}
-#status{font-size:7px;color:#aaa}
-nav{
- height:20px;display:flex;gap:3px;padding:2px 3px;
- overflow:hidden;background:#151515
-}
-nav button{
- flex:1;min-width:0;padding:2px 1px;font-size:7px;
- white-space:nowrap
-}
-#home{display:block}
-.searchbar{height:22px;display:flex;gap:3px;padding:3px}
-.searchbar input{
- min-width:0;flex:1;background:#202020;color:white;
- border:1px solid #444;border-radius:3px;padding:3px
-}
-#message{
- height:13px;padding:2px 4px;color:#aaa;
- font-size:7px;white-space:nowrap;overflow:hidden
-}
-.hero{
- margin:2px 4px 4px;height:52px;padding:5px;
- background:linear-gradient(100deg,#501016,#171717 75%);
- border:1px solid #632027;overflow:hidden
-}
-.heroTitle{
- font-size:11px;font-weight:bold;color:white;
- white-space:nowrap;overflow:hidden;text-overflow:ellipsis
-}
-.heroText{font-size:7px;color:#ddd;margin-top:4px}
-.hero button{margin-top:4px;background:#e50914;border:0}
-.sectionTitle{
- color:#fff;font-weight:bold;font-size:9px;
- padding:3px 4px;border-bottom:1px solid #292929
-}
-#movies{
- padding:4px 3px;display:grid;
- grid-template-columns:repeat(2,minmax(0,1fr));gap:4px
-}
-.movie{
- min-width:0;height:83px;background:#171717;
- border:1px solid #333;border-radius:3px;
- padding:3px;text-align:center;overflow:hidden;cursor:pointer
-}
-.poster{
- width:100%;height:49px;background:#252525;
- display:flex;align-items:center;justify-content:center;
- color:#e50914;font-size:17px;font-weight:bold;overflow:hidden
-}
-.poster img{width:100%;height:100%;object-fit:cover}
-.movieName{
- height:19px;overflow:hidden;font-size:8px;
- line-height:10px;padding-top:2px
-}
-#pages{
- display:flex;justify-content:center;gap:5px;padding:3px
-}
-#pages button{font-size:8px}
-#details{
- display:none;width:100%;max-width:128px;
- height:143px;padding:4px;margin:0 auto;
- overflow:auto;background:#080808
-}
-#detailPoster{
- width:48px;height:55px;margin:2px auto;
- background:#252525;display:flex;align-items:center;
- justify-content:center;color:#e50914;font-size:18px;overflow:hidden
-}
-#detailPoster img{width:100%;height:100%;object-fit:cover}
-#details h3{
- color:#fff;font-size:9px;line-height:11px;
- max-height:22px;overflow:hidden;overflow-wrap:anywhere;
- margin:2px 0 4px
-}
-#details p{
- font-size:7px;line-height:10px;color:#ccc;
- margin:3px 0;white-space:pre-line;overflow-wrap:anywhere
-}
-.action{
- display:block;width:100%;margin:4px 0;
- padding:5px 2px;font-size:8px;border-radius:3px
-}
-.red{background:#e50914!important;border-color:#e50914!important}
-#playerPage{
- display:none;width:100%;min-height:143px;
- padding:4px;background:#080808;overflow:auto
-}
-#playerTitle{
- color:#e50914;font-weight:bold;font-size:9px;
- line-height:12px;margin:2px 0 5px;overflow-wrap:anywhere
-}
-#playerStatus{color:#aaa;font-size:7px;padding:3px 0}
-#playerScroll{
- width:100%;height:112px;overflow:auto;
- border:1px solid #444;background:#000
-}
-#ytFrame{
- display:block;width:200px;height:200px;
- border:0;background:#000
-}
-#sourcePage{display:none;padding:5px}
-#sourcePage input,#sourcePage select{
- width:100%;padding:5px;margin:4px 0;
- background:#202020;border:1px solid #444;color:white
-}
-#sourcePage p{
- font-size:8px;line-height:12px;color:#aaa;overflow-wrap:anywhere
-}
-footer{
- padding:3px;text-align:center;font-size:7px;
- color:#777;border-top:1px solid #292929
-}
+body{margin:0;background:#080808;color:#fff;font-family:Arial,sans-serif;font-size:11px}
+header{height:27px;background:#101010;padding:7px 6px;color:#1ed760;font-weight:bold;font-size:13px}
+header span{color:white}
+nav{display:flex;background:#181818;border-bottom:1px solid #333}
+nav button{flex:1;background:none;color:#aaa;border:0;padding:7px 1px;font-size:10px}
+nav button.active{color:#1ed760;border-bottom:2px solid #1ed760}
+main{padding:7px; padding-bottom:30px}
+h3{font-size:12px;margin:7px 0;color:#1ed760}
+p{color:#aaa;font-size:10px;line-height:1.4}
+input{width:100%;background:#222;color:white;border:1px solid #444;padding:8px 5px;margin:4px 0;font-size:10px;border-radius:4px}
+button,.song{cursor:pointer}
+.action{background:#1ed760;color:#000;border:0;border-radius:15px;padding:7px 10px;font-weight:bold;font-size:10px;margin:3px 2px}
+.secondary{background:#292929;color:white;border:1px solid #555;border-radius:12px;padding:6px 8px;font-size:10px;margin:3px 2px}
+.song{background:#191919;border:1px solid #303030;padding:8px 6px;margin:4px 0;border-radius:4px;color:white}
+.song.sel{border:1px solid #1ed760;background:#183323}
+.song small{display:block;color:#aaa;margin-top:3px}
+#player{width:100%;height:75px;background:#000;margin-top:7px;border:1px solid #333}
+iframe{width:100%;height:100%;border:0}
+#status{color:#1ed760;font-size:10px;margin:5px 0;min-height:12px}
+#urlbox{display:none}
+footer{position:fixed;bottom:0;left:0;right:0;background:#111;border-top:1px solid #333;padding:5px;text-align:center;color:#888;font-size:9px}
+.hide{display:none}
+button:focus,input:focus,.song:focus{outline:2px solid #1ed760;outline-offset:1px}
 </style>
 </head>
 <body>
+<header>● <span>RUTIK</span> SPOTIFY</header>
 
-<header>
- <span class="logo">▶ MINI CINEMA</span>
- <span id="status">LOADING</span>
-</header>
-
-<nav id="menu">
- <button onclick="setCategory('ALL')">ALL</button>
- <button onclick="setCategory('HINDI')">HINDI</button>
- <button onclick="setCategory('MARATHI')">MARATHI</button>
- <button onclick="setCategory('OTHER')">OTHER</button>
- <button onclick="showSources()">MORE</button>
+<nav>
+<button class="active" data-page="home">HOME</button>
+<button data-page="search">SEARCH</button>
+<button data-page="library">SAVED</button>
 </nav>
 
-<div id="home">
- <div class="searchbar">
-  <input id="search" placeholder="Search movie..." oninput="page=0;render()">
-  <button onclick="page=0;render()">GO</button>
- </div>
- <div id="message">Connecting to movie catalog...</div>
+<main>
+<section id="home">
+<h3>Good music. Anytime.</h3>
+<div id="player"><div style="padding:24px 5px;text-align:center;color:#777">Select a song to play</div></div>
+<div id="status">Welcome to RUTIK SPOTIFY</div>
+<button class="action" id="playBtn">▶ PLAY</button>
+<button class="secondary" id="favBtn">♡ SAVE</button>
+<h3>YOUR PLAYLIST</h3>
+<div id="songs"></div>
+</section>
 
- <div class="hero">
-  <div class="heroTitle">MOVIES FOR EVERYONE</div>
-  <div class="heroText">Hindi • Marathi • Tamil • Telugu • English</div>
-  <button onclick="loadMovies()">REFRESH MOVIES</button>
- </div>
+<section id="search" class="hide">
+<h3>Search YouTube Music</h3>
+<p>Enter song or singer name.</p>
+<input id="query" type="text" placeholder="Song name...">
+<button class="action" id="searchBtn">SEARCH MUSIC</button>
+<p>Search opens YouTube Music. Copy the song's YouTube link and paste it below to play here.</p>
+<h3>Paste YouTube link</h3>
+<input id="url" type="text" placeholder="YouTube video URL">
+<input id="songname" type="text" placeholder="Song name (optional)">
+<button class="action" id="addBtn">ADD & PLAY</button>
+</section>
 
- <div class="sectionTitle" id="heading">POPULAR MOVIES</div>
- <div id="movies"></div>
+<section id="library" class="hide">
+<h3>YOUR SAVED SONGS</h3>
+<div id="saved"></div>
+<button class="secondary" id="clearBtn">CLEAR SAVED SONGS</button>
+</section>
+</main>
 
- <div id="pages">
-  <button onclick="changePage(-1)">PREV</button>
-  <span id="pageNo">1</span>
-  <button onclick="changePage(1)">NEXT</button>
- </div>
-</div>
-
-<div id="details">
- <div id="detailPoster">▶</div>
- <h3 id="detailTitle">Movie</h3>
- <p id="detailInfo"></p>
- <button class="action red" onclick="playSelected()">▶ PLAY MOVIE</button>
- <button class="action" onclick="goHome()">BACK</button>
-</div>
-
-<div id="playerPage">
- <div id="playerTitle">NOW PLAYING</div>
- <div id="playerStatus">Loading YouTube player...</div>
- <div id="playerScroll">
-  <iframe id="ytFrame" src="about:blank"
-   title="Movie player"
-   allow="autoplay; encrypted-media; picture-in-picture"
-   allowfullscreen></iframe>
- </div>
- <button class="action" onclick="backToDetails()">BACK TO MOVIE</button>
- <button class="action" onclick="openCurrentOnYoutube()">OPEN ON YOUTUBE</button>
- <button class="action" onclick="goHome()">HOME</button>
-</div>
-
-<div id="sourcePage">
- <div style="color:#e50914;font-weight:bold">MOVIE SOURCES</div>
- <p>Movies load automatically from the public GitHub movie catalog.</p>
- <button class="action red" onclick="loadMovies()">REFRESH MOVIE LIBRARY</button>
- <p>Add your own YouTube movie:</p>
- <input id="newTitle" placeholder="Movie title">
- <select id="newLanguage">
-  <option value="HINDI">HINDI</option>
-  <option value="MARATHI">MARATHI</option>
-  <option value="OTHER">OTHER</option>
- </select>
- <input id="newUrl" placeholder="YouTube video URL">
- <input id="newPoster" placeholder="Poster URL (optional)">
- <button class="action" onclick="addMovie()">ADD MOVIE</button>
- <button class="action" onclick="openCatalog()">OPEN MOVIE CATALOG</button>
- <button class="action" onclick="goHome()">BACK</button>
-</div>
-
-<footer>2/8 MOVE | 4/6 PAGE | 5 SELECT | BACK</footer>
+<footer>4/6 MOVE &nbsp; 5/OK SELECT &nbsp; 0 HOME</footer>
 
 <script>
-var API="https://raw.githubusercontent.com/samyak2403/daily-movies-api/main/movies/movies.json";
-var movies=[];
-var currentFiltered=[];
-var currentMovie=null;
-var currentVideoId="";
-var category="ALL";
-var page=0;
+(function(){
+"use strict";
+var songs=[];
+var saved=[];
+var current=-1;
 var selected=0;
-var loading=false;
+var pageName="home";
 
-function el(id){return document.getElementById(id)}
-function status(t){el("status").innerText=t}
-
-function getVideoId(url){
- url=String(url||"");
- var patterns=[
-  /youtube\.com\/watch\?.*v=([a-zA-Z0-9_-]{11})/,
-  /youtu\.be\/([a-zA-Z0-9_-]{11})/,
-  /youtube\.com\/embed\/([a-zA-Z0-9_-]{11})/,
-  /youtube\.com\/shorts\/([a-zA-Z0-9_-]{11})/
- ];
- for(var i=0;i<patterns.length;i++){
-  var m=url.match(patterns[i]);
-  if(m)return m[1];
- }
- if(/^[a-zA-Z0-9_-]{11}$/.test(url))return url;
- return "";
+function load(key){
+ try{return JSON.parse(localStorage.getItem(key)||"[]")}catch(e){return []}
 }
-
-function getLanguage(m){
- var s=String(m.language||m.category||"").toUpperCase();
- if(s.indexOf("HINDI")>=0)return "HINDI";
- if(s.indexOf("MARATHI")>=0)return "MARATHI";
- return "OTHER";
+function store(key,value){
+ try{localStorage.setItem(key,JSON.stringify(value))}catch(e){}
 }
+songs=load("rutik_spotify_songs");
+saved=load("rutik_spotify_saved");
 
-function normalise(data){
- var arr=[];
- if(Array.isArray(data))arr=data;
- else if(data && Array.isArray(data.movies))arr=data.movies;
- else if(data && Array.isArray(data.results))arr=data.results;
-
- return arr.map(function(m){
-  var url=m.url||m.link||m.youtube_url||"";
-  var id=getVideoId(url)||getVideoId(m.id||"");
-  if(!id)return null;
-
-  var thumb=m.thumbnail||m.poster||m.image||
-   "https://i.ytimg.com/vi/"+id+"/hqdefault.jpg";
-
-  return {
-   id:id,
-   title:m.title||m.name||"Untitled Movie",
-   language:getLanguage(m),
-   category:m.category||"",
-   duration:m.duration||"",
-   uploader:m.uploader||m.channel||"",
-   url:"https://www.youtube.com/watch?v="+id,
-   poster:thumb
-  };
- }).filter(function(m){return m!==null});
+function say(t){
+ document.getElementById("status").textContent=t;
 }
-
-function loadMovies(){
- if(loading)return;
- loading=true;
- status("LOADING");
- el("message").innerText="Loading movie library...";
- fetch(API,{cache:"no-store"}).then(function(r){
-  if(!r.ok)throw new Error("Catalog unavailable");
-  return r.json();
- }).then(function(data){
-  var incoming=normalise(data);
-  if(!incoming.length)throw new Error("No movies in catalog");
-
-  var own=movies.filter(function(m){return m.custom===true});
-  var seen={};
-  movies=[];
-  incoming.concat(own).forEach(function(m){
-   if(!seen[m.id]){
-    seen[m.id]=true;
-    movies.push(m);
-   }
-  });
-
-  category="ALL";
-  page=0;
-  selected=0;
-  render();
-  status("READY");
-  el("message").innerText=movies.length+" MOVIES LOADED";
- }).catch(function(){
-  status("OFFLINE");
-  el("message").innerText="Catalog failed. Check internet and press REFRESH.";
-  render();
- }).then(function(){loading=false});
+function getID(url){
+ var m=url.match(/(?:youtube\.com\/watch\?v=|youtu\.be\/|youtube\.com\/embed\/|youtube\.com\/shorts\/)([A-Za-z0-9_-]{11})/);
+ return m?m[1]:"";
 }
-
-function setCategory(c){
- category=c;page=0;selected=0;
- goHome();
+function showPage(p){
+ pageName=p;
+ document.querySelectorAll("main section").forEach(function(s){s.classList.add("hide")});
+ document.getElementById(p).classList.remove("hide");
+ document.querySelectorAll("nav button").forEach(function(b){
+  b.classList.toggle("active",b.dataset.page===p);
+ });
+ selected=0;
+ render();
 }
-
 function render(){
- var q=el("search").value.toLowerCase();
- var filtered=movies.filter(function(m){
-  var match=category==="ALL" ||
-   (category==="HINDI" && m.language==="HINDI") ||
-   (category==="MARATHI" && m.language==="MARATHI") ||
-   (category==="OTHER" && m.language==="OTHER");
-
-  return match && String(m.title).toLowerCase().indexOf(q)>=0;
- });
-
- currentFiltered=filtered;
- var perPage=4;
- var total=Math.max(1,Math.ceil(filtered.length/perPage));
- if(page>=total)page=total-1;
- if(page<0)page=0;
-
- var start=page*perPage;
- var list=filtered.slice(start,start+perPage);
- var box=el("movies");
- box.innerHTML="";
-
- if(!list.length){
-  box.innerHTML="<div style='padding:8px;color:#aaa'>No movies found.</div>";
+ var list=document.getElementById("songs");
+ list.innerHTML="";
+ if(!songs.length){
+  list.innerHTML="<p>No songs added yet. Go to SEARCH to add a YouTube link.</p>";
+ }else{
+  songs.forEach(function(s,i){
+   var d=document.createElement("div");
+   d.className="song"+(i===selected?" sel":"");
+   d.textContent=(i===current?"▶ ":"♫ ")+s.name;
+   var sm=document.createElement("small");
+   sm.textContent="Press OK to play";
+   d.appendChild(sm);
+   d.onclick=function(){selected=i;play(i)};
+   list.appendChild(d);
+  });
  }
-
- list.forEach(function(m,i){
-  var index=start+i;
-  var card=document.createElement("div");
-  card.className="movie"+(index===selected?" selected":"");
-  card.onclick=function(){showDetails(index)};
-
-  var poster=document.createElement("div");
-  poster.className="poster";
-  var img=document.createElement("img");
-  img.src=m.poster;
-  img.alt=m.title;
-  img.onerror=function(){poster.innerHTML="▶"};
-  poster.appendChild(img);
-
-  var name=document.createElement("div");
-  name.className="movieName";
-  name.textContent=m.title;
-
-  card.appendChild(poster);
-  card.appendChild(name);
-  box.appendChild(card);
+ var fav=document.getElementById("saved");
+ fav.innerHTML="";
+ if(!saved.length) fav.innerHTML="<p>No saved songs.</p>";
+ saved.forEach(function(s,i){
+  var d=document.createElement("div");
+  d.className="song";
+  d.textContent="♥ "+s.name;
+  d.onclick=function(){addSong(s.id,s.name,true)};
+  fav.appendChild(d);
  });
-
- el("pageNo").innerText=(page+1)+"/"+total;
- el("heading").innerText=
-  category==="ALL"?"POPULAR MOVIES":category+" MOVIES";
- el("message").innerText=filtered.length+" MOVIES LOADED";
 }
-
-function changePage(n){
- var total=Math.max(1,Math.ceil(currentFiltered.length/4));
- page+=n;
- if(page<0)page=0;
- if(page>=total)page=total-1;
- selected=page*4;
+function play(i){
+ if(i<0||i>=songs.length)return;
+ current=i;selected=i;
+ var id=songs[i].id;
+ document.getElementById("player").innerHTML=
+ '<iframe title="YouTube Player" src="https://www.youtube.com/embed/'+id+'?autoplay=1&playsinline=1&rel=0" allow="autoplay; encrypted-media; picture-in-picture"></iframe>';
+ say("Playing: "+songs[i].name);
  render();
 }
-
-function showDetails(index){
- currentMovie=currentFiltered[index];
- if(!currentMovie)return;
-
- selected=index;
- el("home").style.display="none";
- el("menu").style.display="none";
- el("details").style.display="block";
- el("playerPage").style.display="none";
- el("sourcePage").style.display="none";
-
- el("detailTitle").innerText=currentMovie.title;
- el("detailInfo").innerText=
-  "Language: "+currentMovie.language+
-  "\nChannel: "+(currentMovie.uploader||"YouTube")+
-  "\nDuration: "+(currentMovie.duration||"Not listed");
-
- var p=el("detailPoster");
- p.innerHTML="";
- var img=document.createElement("img");
- img.src=currentMovie.poster;
- img.onerror=function(){p.innerHTML="▶"};
- p.appendChild(img);
-
- status("MOVIE INFO");
- window.scrollTo(0,0);
+function addSong(id,name,autoplay){
+ if(!id){say("Invalid YouTube link.");return}
+ name=(name||"YouTube Music").trim();
+ var found=songs.findIndex(function(s){return s.id===id});
+ if(found<0){
+  songs.push({id:id,name:name});
+  store("rutik_spotify_songs",songs);
+  found=songs.length-1;
+ }
+ selected=found;
+ render();
+ if(autoplay)play(found);
+ else say("Song added.");
 }
-
-function playSelected(){
- if(!currentMovie)return;
- var id=getVideoId(currentMovie.url);
- if(!id){status("VIDEO LINK ERROR");return}
-
- currentVideoId=id;
- el("details").style.display="none";
- el("playerPage").style.display="block";
- el("ytFrame").src=
-  "https://www.youtube-nocookie.com/embed/"+id+
-  "?playsinline=1&rel=0";
- el("playerTitle").innerText=currentMovie.title;
- el("playerStatus").innerText=
-  "If video is unavailable, use OPEN ON YOUTUBE.";
- status("PLAYER");
- window.scrollTo(0,0);
+function addCurrent(){
+ var url=document.getElementById("url").value.trim();
+ var id=getID(url);
+ var name=document.getElementById("songname").value.trim()||"YouTube Music";
+ if(!id){say("Please enter a valid YouTube video link.");return}
+ addSong(id,name,true);
+ document.getElementById("url").value="";
+ document.getElementById("songname").value="";
+ showPage("home");
 }
-
-function openCurrentOnYoutube(){
- if(!currentVideoId)return;
- window.location.href="https://www.youtube.com/watch?v="+currentVideoId;
+function searchMusic(){
+ var q=document.getElementById("query").value.trim();
+ if(!q){say("Enter a song name first.");return}
+ var link="https://music.youtube.com/search?q="+encodeURIComponent(q);
+ window.location.href=link;
 }
-
-function backToDetails(){
- el("ytFrame").src="about:blank";
- el("playerPage").style.display="none";
- el("details").style.display="block";
- status("MOVIE INFO");
-}
-
-function showSources(){
- el("home").style.display="none";
- el("menu").style.display="none";
- el("details").style.display="none";
- el("playerPage").style.display="none";
- el("sourcePage").style.display="block";
- status("SOURCES");
-}
-
-function addMovie(){
- var title=el("newTitle").value.trim();
- var url=el("newUrl").value.trim();
- var poster=el("newPoster").value.trim();
- var id=getVideoId(url);
-
- if(!title){alert("Enter movie title");return}
- if(!id){alert("Enter valid YouTube URL");return}
-
- movies.unshift({
-  id:id,title:title,
-  language:el("newLanguage").value,
-  url:"https://www.youtube.com/watch?v="+id,
-  poster:poster||"https://i.ytimg.com/vi/"+id+"/hqdefault.jpg",
-  uploader:"Added by user",
-  custom:true
- });
-
- el("newTitle").value="";
- el("newUrl").value="";
- el("newPoster").value="";
- category="ALL";page=0;
- goHome();
- status("MOVIE ADDED");
-}
-
-function openCatalog(){
- window.location.href="https://indianmoviehour.com/";
-}
-
-function goHome(){
- el("home").style.display="block";
- el("menu").style.display="flex";
- el("details").style.display="none";
- el("playerPage").style.display="none";
- el("sourcePage").style.display="none";
- el("ytFrame").src="about:blank";
- status("READY");
+function favorite(){
+ if(current<0){say("Play a song first.");return}
+ var s=songs[current];
+ var i=saved.findIndex(function(x){return x.id===s.id});
+ if(i<0){saved.push(s);say("Added to saved songs.")}
+ else{saved.splice(i,1);say("Removed from saved songs.")}
+ store("rutik_spotify_saved",saved);
  render();
 }
-
-/* KEYPAD */
-document.addEventListener("keydown",function(e){
- var tag=(document.activeElement.tagName||"").toLowerCase();
- if(tag==="input" || tag==="textarea" || tag==="select")return;
-
- var key=e.key;
- var detailOpen=el("details").style.display==="block";
- var playerOpen=el("playerPage").style.display==="block";
- var sourceOpen=el("sourcePage").style.display==="block";
-
- if(key==="2"){
-  if(playerOpen)backToDetails();
-  else if(detailOpen||sourceOpen)goHome();
-  else{page=0;render()}
+function move(n){
+ var buttons=Array.from(document.querySelectorAll("nav button"));
+ if(pageName==="home" && songs.length){
+  selected=Math.max(0,Math.min(songs.length-1,selected+n));
+  render();
+  return;
  }
- if(key==="8"){
-  if(!detailOpen&&!playerOpen&&!sourceOpen)changePage(1);
- }
- if(key==="4"){
-  if(!detailOpen&&!playerOpen&&!sourceOpen)changePage(-1);
- }
- if(key==="6"){
-  if(!detailOpen&&!playerOpen&&!sourceOpen)changePage(1);
-  else if(playerOpen)openCurrentOnYoutube();
- }
- if(key==="5"||key==="Enter"){
-  if(detailOpen)playSelected();
-  else if(!playerOpen&&!sourceOpen){
-   var cards=document.querySelectorAll(".movie");
-   var local=selected-page*4;
-   if(local>=0&&local<cards.length)cards[local].click();
-   else if(cards.length)cards[0].click();
-  }
- }
- if(key==="Escape"||key==="Backspace"){
-  if(playerOpen)backToDetails();
-  else goHome();
- }
- if(key==="0")location.reload();
+ var focusables=Array.from(document.querySelectorAll("main section:not(.hide) button,main section:not(.hide) input,.song"));
+ if(!focusables.length)return;
+ var idx=focusables.indexOf(document.activeElement);
+ if(idx<0)idx=0;
+ idx=(idx+n+focusables.length)%focusables.length;
+ focusables[idx].focus();
+}
+document.querySelectorAll("nav button").forEach(function(b){
+ b.onclick=function(){showPage(b.dataset.page)};
 });
+document.getElementById("searchBtn").onclick=searchMusic;
+document.getElementById("addBtn").onclick=addCurrent;
+document.getElementById("playBtn").onclick=function(){play(current<0?selected:current)};
+document.getElementById("favBtn").onclick=favorite;
+document.getElementById("clearBtn").onclick=function(){
+ if(confirm("Delete all saved songs?")){saved=[];store("rutik_spotify_saved",saved);render()}
+};
 
-loadMovies();
+document.addEventListener("keydown",function(e){
+ var k=e.key;
+ if(k==="ArrowDown"||k==="ArrowRight"||k==="8"||k==="6"){
+  e.preventDefault();move(1);
+ }else if(k==="ArrowUp"||k==="ArrowLeft"||k==="2"||k==="4"){
+  e.preventDefault();move(-1);
+ }else if(k==="Enter"||k==="5"){
+  if(pageName==="home"&&songs.length){e.preventDefault();play(selected)}
+ }else if(k==="0"){
+  e.preventDefault();showPage("home");
+ }else if(k==="*" ){
+  e.preventDefault();favorite();
+ }
+});
+render();
+})();
 </script>
 </body>
-   </html>
- 
+</html>
